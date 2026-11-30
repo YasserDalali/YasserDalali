@@ -58,7 +58,7 @@ def render(theme):
         out = src.with_suffix(".gif")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{tmp}/f%04d.png",
                         "-vf", f"scale={OUT_W}:-1:flags=lanczos,split[a][b];"
-                               "[a]palettegen=max_colors=64:stats_mode=full[p];"
+                               "[a]palettegen=max_colors=40:stats_mode=diff[p];"
                                "[b][p]paletteuse=dither=none:diff_mode=rectangle",
                         "-loop", "0", str(out)], check=True)
     print(f"{out.relative_to(ROOT)}: {n} frames, {period:g} s loop, {out.stat().st_size // 1024} KB")

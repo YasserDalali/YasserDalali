@@ -270,82 +270,121 @@ def whoami(t, A, P):
 
 
 def stack_map(t, A, P):
-    """Category boxes around one centre box. A dot travels to each box in turn.
+    """Two-layer tree: the centre branches to categories, each category to its tools.
 
-    The loop is seamless (period MAP_PERIOD seconds), so gif.py can render it as an
-    endless GIF with no visible restart."""
+    Half the categories sit right of the centre, half on the left, with their tools
+    on the outer edge. One period (MAP_PERIOD s) visits every category clockwise:
+    a dot runs centre -> category, then dots run out along that category's branches.
+    The loop is seamless, so gif.py can render an endless GIF with no restart."""
     M = P["map"]
     cats = M["categories"]
     n = len(cats)
     period = MAP_PERIOD
     step = period / n
-    bw, bh = 240, 72
-    rx, ry = 350, 206
+    half = (n + 1) // 2
+    right, left = cats[:half], cats[half:][::-1]  # left column top-down = clockwise order reversed
+    leaf_gap, block_gap, cat_w, cat_h = 22, 26, 150, 40
+    cen_w, cen_h = 184, 60
     cx = W / 2
-    cy = 24 + ry + bh / 2
-    h = int(cy + ry + bh / 2 + 24)
-    pos = []
-    for i in range(n):
-        a = math.radians(-90 + 180 / n + i * 360 / n)
-        pos.append((cx + rx * math.cos(a), cy + ry * math.sin(a)))
+    xc = {"r": 702, "l": W - 702}            # category box centres
+    xd = {"r": 818, "l": W - 818}            # tool dots
 
-    def frames(points):
-        """CSS keyframe body from (time_s, css) points, wrapped into one period."""
-        pts = sorted(((tm % period) / period * 100, v) for tm, v in points)
-        return "".join(f"{p:.3f}%{{{v}}}" for p, v in pts)
+    def column(group):
+        hs = [max(len(c["items"]) * leaf_gap, cat_h) for c in group]
+        return hs, sum(hs) + block_gap * (len(group) - 1)
+
+    hr, tr = column(right)
+    hl, tl = column(left)
+    h = int(max(tr, tl) + 72)
+    cy = h / 2
+    nodes = {}  # category name -> (side, box centre y, [tool y])
+    for side, group, hs, total in (("r", right, hr, tr), ("l", left, hl, tl)):
+        y = (h - total) / 2
+        for c, bh in zip(group, hs):
+            leaves = [y + (bh - len(c["items"]) * leaf_gap) / 2 + leaf_gap / 2 + j * leaf_gap
+                      for j in range(len(c["items"]))]
+            nodes[c["name"]] = (side, y + bh / 2, leaves)
+            y += bh + block_gap
+
+    def curve(x1, y1, x2, y2):
+        xm = (x1 + x2) / 2
+        return (x1, y1), (xm, y1), (xm, y2), (x2, y2)
+
+    def bez(c, u):
+        (x0, y0), (x1, y1), (x2, y2), (x3, y3) = c
+        a, b, d, e = (1 - u) ** 3, 3 * (1 - u) ** 2 * u, 3 * (1 - u) * u ** 2, u ** 3
+        return a * x0 + b * x1 + d * x2 + e * x3, a * y0 + b * y1 + d * y2 + e * y3
+
+    def d_attr(c):
+        (x0, y0), (x1, y1), (x2, y2), (x3, y3) = c
+        return f"M{x0:.1f} {y0:.1f}C{x1:.1f} {y1:.1f} {x2:.1f} {y2:.1f} {x3:.1f} {y3:.1f}"
+
+    def pct(tm):
+        return (tm % period) / period * 100
 
     def trapezoid(t0, t1, t2, t3, on, off):
-        """Keyframes that go off -> on -> on -> off, wrapping around the period."""
-        pts = [(t0, off), (t1, on), (t2, on), (t3, off)]
-        def at(tm):  # value at time tm (one of on/off), for the 0% and 100% frames
-            for k in (-period, 0, period):
-                u = tm + k
-                if t1 <= u <= t2:
-                    return on
-            return off
-        edge = at(0) if not any(abs((x % period)) < 1e-6 for x, _ in pts) else None
-        body = frames(pts)
-        if edge:
-            body = f"0%{{{edge}}}" + body + f"100%{{{edge}}}"
-        return body
+        """Keyframes off -> on -> on -> off, wrapped into one period."""
+        pts = sorted((pct(x), v) for x, v in ((t0, off), (t1, on), (t2, on), (t3, off)))
+        inside = any(t1 <= u <= t2 for u in (0, period, 2 * period))
+        edge = on if inside else off
+        return f"0%{{{edge}}}" + "".join(f"{p:.3f}%{{{v}}}" for p, v in pts) + f"100%{{{edge}}}"
 
-    extra = []
-    for i, (x, y) in enumerate(pos):
+    def travel(c, t0, t1, k=14):
+        """Keyframes that move a dot along curve c between t0 and t1, then home it."""
+        x0, y0 = c[0]
+        pts = [f"0%{{transform:translate(0px,0px)}}"]
+        for j in range(k + 1):
+            x, y = bez(c, j / k)
+            pts.append(f"{pct(t0 + (t1 - t0) * j / k):.3f}%{{transform:translate({x-x0:.1f}px,{y-y0:.1f}px)}}")
+        pts.append(f"{pct(t1) + 0.05:.3f}%{{transform:translate(0px,0px)}}100%{{transform:translate(0px,0px)}}")
+        return "".join(pts)
+
+    css_rules, body_lines, body_dots, body_boxes = [], [], [], []
+    for i, c in enumerate(cats):
+        side, by, leaves = nodes[c["name"]]
+        sgn = 1 if side == "r" else -1
         s = i * step
-        dx, dy = x - cx, y - cy
-        extra.append(f"@keyframes pk{i}{{" + trapezoid(s, s + 0.02 * period, s + 0.07 * period, s + 0.08 * period,
-                                                         "opacity:1", "opacity:0") + "}")
-        extra.append(f"@keyframes mv{i}{{" + frames([(s, "transform:translate(0px,0px)"),
-                                                     (s + 0.08 * period, f"transform:translate({dx:.1f}px,{dy:.1f}px)"),
-                                                     (s + 0.081 * period, "transform:translate(0px,0px)")])
-                     + f"0%{{transform:translate(0px,0px)}}100%{{transform:translate(0px,0px)}}" + "}")
-        extra.append(f"@keyframes hl{i}{{" + trapezoid(s + 0.07 * period, s + 0.09 * period, s + 0.2 * period,
-                                                         s + 0.26 * period, "opacity:1", "opacity:0") + "}")
-        extra.append(f".pk{i}{{animation:pk{i} {period}s linear infinite}} .mv{i}{{animation:mv{i} {period}s linear infinite}}"
-                     f" .hl{i}{{opacity:0;animation:hl{i} {period}s linear infinite}}")
+        trunk = curve(cx + sgn * cen_w / 2, cy, xc[side] - sgn * cat_w / 2, by)
+        css_rules.append(f"@keyframes tk{i}{{{trapezoid(s, s + .03, s + .30, s + .34, 'opacity:1', 'opacity:0')}}}"
+                         f"@keyframes tm{i}{{{travel(trunk, s, s + .34)}}}"
+                         f"@keyframes lk{i}{{{trapezoid(s + .34, s + .37, s + .64, s + .68, 'opacity:1', 'opacity:0')}}}"
+                         f"@keyframes hl{i}{{{trapezoid(s + .30, s + .40, s + 1.25, s + 1.5, 'opacity:1', 'opacity:0')}}}"
+                         f"@keyframes lf{i}{{{trapezoid(s + .62, s + .70, s + 1.25, s + 1.5, 'opacity:1', 'opacity:0')}}}"
+                         f".tk{i}{{animation:tk{i} {period}s linear infinite}} .tm{i}{{animation:tm{i} {period}s linear infinite}}"
+                         f".lk{i}{{animation:lk{i} {period}s linear infinite}} .hl{i}{{opacity:0;animation:hl{i} {period}s linear infinite}}"
+                         f".lf{i}{{opacity:0;animation:lf{i} {period}s linear infinite}}")
+        body_lines.append(f'<path d="{d_attr(trunk)}" stroke="{t["rule"]}"/>'
+                          f'<path class="hl{i}" d="{d_attr(trunk)}" stroke="{A}" stroke-width="1.5"/>')
+        body_dots.append(f'<g class="tm{i}"><circle class="tk{i}" cx="{trunk[0][0]:.1f}" cy="{cy}" r="4" fill="{A}"/></g>')
+        for j, (tool, ly) in enumerate(zip(c["items"], leaves)):
+            br = curve(xc[side] + sgn * cat_w / 2, by, xd[side], ly)
+            css_rules.append(f"@keyframes lm{i}_{j}{{{travel(br, s + .34, s + .68, 10)}}}"
+                             f".lm{i}_{j}{{animation:lm{i}_{j} {period}s linear infinite}}")
+            body_lines.append(f'<path d="{d_attr(br)}" stroke="{t["rule"]}"/>'
+                              f'<path class="hl{i}" d="{d_attr(br)}" stroke="{A}" stroke-width="1.25"/>')
+            body_dots.append(f'<g class="lm{i}_{j}"><circle class="lk{i}" cx="{br[0][0]:.1f}" cy="{by:.1f}" r="3" fill="{A}"/></g>')
+            body_boxes.append(f'<circle cx="{xd[side]:.1f}" cy="{ly:.1f}" r="3" fill="{t["bg"]}" stroke="{t["soft"]}"/>'
+                              f'<circle class="lf{i}" cx="{xd[side]:.1f}" cy="{ly:.1f}" r="3" fill="{A}"/>')
+            tx = xd[side] + sgn * 12
+            room = (W - PAD - tx) if side == "r" else (tx - PAD)
+            body_boxes.append(T(tx, ly + 4, fit(tool, 11, room, where="map tool"), 11, "soft",
+                                anchor="start" if side == "r" else "end"))
+        bx, byy = xc[side] - cat_w / 2, by - cat_h / 2
+        body_boxes.append(f'<rect x="{bx:.1f}" y="{byy:.1f}" width="{cat_w}" height="{cat_h}" rx="4" fill="{t["bg"]}" '
+                          f'stroke="{t["ink"]}" stroke-opacity=".55"/>'
+                          f'<rect class="hl{i}" x="{bx:.1f}" y="{byy:.1f}" width="{cat_w}" height="{cat_h}" rx="4" '
+                          f'stroke="{A}" stroke-width="2"/>')
+        body_boxes.append(T(xc[side], by + 4.5, fit(c["name"].upper(), 12, cat_w - 16, bold=True, ls=2, where="map category"),
+                            12, "ink", weight="700", anchor="middle", ls=2))
     o = svg_open(t, A, h, "Stack map: " + "; ".join(f"{c['name']}: {', '.join(c['items'])}" for c in cats),
-                 "\n".join(extra))
+                 "\n".join(css_rules))
     o[0] = o[0].replace("<svg ", f'<svg data-period="{period}" ', 1)
-    cw, ch = 240, 60
-    # spokes under the boxes
-    for i, (x, y) in enumerate(pos):
-        o.append(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{t["rule"]}"/>')
-        o.append(f'<line class="hl{i}" x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{A}" stroke-width="1.5"/>')
-    for i, (x, y) in enumerate(pos):
-        o.append(f'<g class="mv{i}"><circle class="pk{i}" cx="{cx}" cy="{cy}" r="4" fill="{A}"/></g>')
-    for i, ((x, y), c) in enumerate(zip(pos, cats)):
-        bx, by = x - bw / 2, y - bh / 2
-        o.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw}" height="{bh}" rx="4" fill="{t["bg"]}" stroke="{t["ink"]}" stroke-opacity=".55"/>')
-        o.append(f'<rect class="hl{i}" x="{bx:.1f}" y="{by:.1f}" width="{bw}" height="{bh}" rx="4" stroke="{A}" stroke-width="2"/>')
-        o.append(T(x, by + 24, fit(c["name"].upper(), 12, bw - 20, ls=2.5, where="map category"), 12, "ink", weight="700", anchor="middle", ls=2.5))
-        sub = wrap_items(c["items"], 11, bw - 20)
-        if len(sub) > 2:
-            WARN.append(f"map {c['name']}: {len(sub)} lines of tools, room for 2")
-        for j, ln in enumerate(sub[:2]):
-            o.append(T(x, by + 45 + j * 15, ln, 11, "soft", anchor="middle"))
-    o.append(f'<rect x="{cx-cw/2}" y="{cy-ch/2}" width="{cw}" height="{ch}" rx="4" fill="{t["bg"]}" stroke="{t["ink"]}"/>')
-    o.append(T(cx, cy - 3, fit(M["center"].upper(), 13, cw - 20, ls=3, where="map centre"), 13, "ink", weight="700", anchor="middle", ls=3))
-    o.append(T(cx, cy + 16, M["center_sub"], 10, "faint", anchor="middle", ls=1))
+    o += body_lines + body_dots + body_boxes
+    o.append(f'<rect x="{cx-cen_w/2}" y="{cy-cen_h/2}" width="{cen_w}" height="{cen_h}" rx="4" fill="{t["bg"]}" stroke="{t["ink"]}"/>')
+    o.append(T(cx, cy - 3, fit(M["center"].upper(), 13, cen_w - 16, bold=True, ls=3, where="map centre"),
+               13, "ink", weight="700", anchor="middle", ls=3))
+    o.append(T(cx, cy + 16, fit(M["center_sub"], 10, cen_w - 16, ls=1, where="map centre sub"),
+               10, "faint", anchor="middle", ls=1))
     o.append("</svg>")
     return "\n".join(o)
 
