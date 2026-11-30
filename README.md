@@ -1,29 +1,41 @@
-<a href="https://ibb.co/HxLx33q"><img src="https://i.ibb.co/MGyGQQ7/Yellow-Black-Modern-Course-You-Tube-Thumbnail.png" width="100%" alt="Yellow-Black-Modern-Course-You-Tube-Thumbnail" border="0"></a>
+<div align="center">
 
-# 💫 About Me:
-👯 I’m looking to collaborate on Front-end projects<br>🌱 I’m currently learning React, Next and Tailwind<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/header.svg"/><img src="assets/light/header.svg" width="100%" alt="Yasser Dalali — Software engineer. Cloud-native systems, AI integration, digital transformation."/></picture>
 
+</div>
 
-## 🌐 Socials:
-<a href="https://www.linkedin.com/in/yasser-dalali-%E2%8C%AC-20b8a027b/"> [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)] </a>
+<p align="center">
+<a href="https://www.linkedin.com/in/yasser-dalali-20b8a027b/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pill-linkedin.svg"/><img src="assets/light/pill-linkedin.svg" height="30" alt="LinkedIn"/></picture></a>
+<a href="https://www.upwork.com/freelancers/~01cf21b368dfbda1df"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pill-upwork.svg"/><img src="assets/light/pill-upwork.svg" height="30" alt="Upwork"/></picture></a>
+<a href="https://microloans-platform.yasser-dalali-personal.workers.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pill-keel.svg"/><img src="assets/light/pill-keel.svg" height="30" alt="Keel demo"/></picture></a>
+<a href="https://finance-kit-bay.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pill-finrisk.svg"/><img src="assets/light/pill-finrisk.svg" height="30" alt="FinRisk demo"/></picture></a>
+</p>
 
-# 💻 Tech Stack:
-![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white) ![Chart.js](https://img.shields.io/badge/chart.js-F5788D.svg?style=for-the-badge&logo=chart.js&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Webpack](https://img.shields.io/badge/webpack-%238DD6F9.svg?style=for-the-badge&logo=webpack&logoColor=black) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Meta](https://img.shields.io/badge/Meta-%230467DF.svg?style=for-the-badge&logo=Meta&logoColor=white) ![Notion](https://img.shields.io/badge/Notion-%23000000.svg?style=for-the-badge&logo=notion&logoColor=white) ![SonarQube](https://img.shields.io/badge/SonarQube-black?style=for-the-badge&logo=sonarqube&logoColor=4E9BCD)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=YasserDalali&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true)<br/>
-![](https://github-readme-streak-stats.herokuapp.com/?user=YasserDalali&theme=tokyonight&hide_border=true)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=YasserDalali&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&layout=compact)
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/whoami.svg"/><img src="assets/light/whoami.svg" width="100%" alt="About: I am a software engineer. I take a system from requirements to production: architecture, APIs, data model, front end, tests and deployment. I work across the stack, from Cloudflare Workers and Spring Boot to SvelteKit and React. I am looking for opportunities in digital transformation, cloud-native "/></picture>
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=YasserDalali&theme=tokyonight&no-frame=true&no-bg=true&margin-w=4)
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/map.svg"/><img src="assets/light/map.svg" width="100%" alt="system map: SiteTran, OCP Group, BCP, Eshterakat, TransAstra, Keel, FinRisk, saas-generator, Quantization audit, ECG agent checks, Hospital prediction, Hybrid RAG, PPE detection"/></picture>
 
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight)
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/work.svg"/><img src="assets/light/work.svg" width="100%" alt="Selected work"/></picture>
 
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=YasserDalali&limit=5&theme=tokyonight&combine_all_yearly_contributions=true)
+<p align="center">
+<a href="https://www.sitetran.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-sitetran.svg"/><img src="assets/light/card-sitetran.svg" width="49%" alt="SiteTran: I run and extend the edge proxy that serves customer sites as translated, crawlable HTML: custom hostnames, KV routing, edge caching, a bot gateway and a per-IP rate limiter. Before that, UI QA on multilingual and RTL layouts."/></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-ocp.svg"/><img src="assets/light/card-ocp.svg" width="49%" alt="OCP Group: Trained YOLOv8n for PPE detection at a phosphate plant (mAP@50 0.68), with ByteTrack in a Streamlit app. Designed an offline-first React PWA for SAP maintenance notifications, and moved an HSE platform to Firebase."/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-eshterakat.svg"/><img src="assets/light/card-eshterakat.svg" width="49%" alt="Eshterakat: Turned Figma designs into pixel-perfect SvelteKit pages with Tailwind. Typed the REST calls from the OpenAPI contract, defined that contract with the backend team, and built Arabic RTL and English LTR layouts."/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-bcp.svg"/><img src="assets/light/card-bcp.svg" width="49%" alt="Banque Centrale Populaire: An internal dashboard for credit-score analysis and recommendations: charts, advanced tables, calendar scheduling, and data import and export. It runs on the local network for secure agency use."/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-transastra.svg"/><img src="assets/light/card-transastra.svg" width="49%" alt="Trans Astronautica Corp.: Built production interfaces from Figma in React. Made mockups, personas and user flows, checked UI consistency with Gestalt principles, and ran A/B tests to choose between designs."/></picture>
+<a href="https://github.com/YasserDalali/Keel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-keel.svg"/><img src="assets/light/card-keel.svg" width="49%" alt="Keel: Small-business loans from $500 to $10,000 on one Cloudflare Worker. Domain-driven design, ports and domain events, identity checks, bank linking, an officer review queue and a daily scheduler."/></picture></a>
+<a href="https://github.com/YasserDalali/financeKit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-finrisk.svg"/><img src="assets/light/card-finrisk.svg" width="49%" alt="FinRisk: Shows how concentrated a portfolio is, how much holdings overlap and move together, and what ETFs really hold. Five lenses: risk, fundamentals, valuation, stress tests and market intelligence."/></picture></a>
+<a href="https://github.com/YasserDalali/research-paper"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-rag.svg"/><img src="assets/light/card-rag.svg" width="49%" alt="Hybrid RAG benchmark: A retrieval pipeline that mixes keyword and dense search, then reranks with a cross-encoder. A benchmark with adversarial data injection measures how reliable and accurate the answers stay."/></picture></a>
+</p>
 
----
-[![](https://visitcount.itsvg.in/api?id=YasserDalali&icon=1&color=6)](https://visitcount.itsvg.in)
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/papers.svg"/><img src="assets/light/papers.svg" width="100%" alt="Papers: EICHA&#x27;27: Does Clinical Prompt-Injection Resistance Survive Quantization? A Paired Audit of MedGemma 4B; EICHA&#x27;27: Can Small ECG Agents Catch Wrong Tool Outputs? Reliability Signals and Their Limits; EICHA&#x27;27: Does Nonlinearity Pay? A Controlled Benchmark of Logistic Regression, Decision Trees, and XGBoost for Hospital Operational Prediction Under Equal Tuning Budgets; GAST&#x27;26: Hybrid Retrieval Augmented Generation with Cross-Encoder Reranking: A Reproducible Benchmarking Study; I2CEAI&#x27;26: Site-Specific Fine-Tuning of a Lightweight Detector for PPE Detection at a Phosphate Chemical Plant: A Controlled Evaluation"/></picture>
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/telemetry.svg"/><img src="assets/light/telemetry.svg" width="100%" alt="Telemetry: languages by bytes, contributions per year, totals"/></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/route.svg"/><img src="assets/light/route.svg" width="100%" alt="Timeline: JAN 2024 Career start; OCT 2024 Joined SiteTran; 2025 Meta certificate; AUG 2025 DTS graduation; SEP 2025 Joined EMSI; NOW Open to new roles"/></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/stack.svg"/><img src="assets/light/stack.svg" width="100%" alt="Stack: languages: TypeScript, JavaScript, Python, Java, SQL, C#; cloud: Cloudflare Workers, KV, D1, R2, Durable Objects, Docker, Vercel, Render; backend: Node.js, Express, Hono, Spring Boot, FastAPI, Firebase; frontend: SvelteKit, React 19, Tailwind, Vite, shadcn/ui, ECharts, PWA; data: MySQL, PostgreSQL, Redis, MongoDB, IndexedDB, FAISS; ai: YOLOv8, ByteTrack, MedGemma, LangGraph, XGBoost, Gemini; design · api: Figma, OpenAPI, Redoc, Postman, Playwright, LaTeX"/></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/footer.svg"/><img src="assets/light/footer.svg" width="100%" alt="Status: open to new roles"/></picture>
+
+<!-- generated by scripts/build.py from profile.json. Edit the JSON, then run: python3 scripts/build.py -->

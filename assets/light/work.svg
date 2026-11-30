@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 60" width="1000" height="60" fill="none" role="img" aria-label="selected work">
+<style>
+.m{font-family:"YD Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace} .s{font-family:"YD Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif} .d{font-family:"YD Display",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+@font-face{font-family:"YD Mono";font-weight:400;src:url(data:font/woff;base64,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) format("woff")}
+.ink{fill:#0f172a} .soft{fill:#475569} .faint{fill:#8a96a8} .acc{fill:#2563eb}
+.up{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.4s cubic-bezier(.6,0,.2,1) both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.march{stroke-dasharray:3 9;animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-12}}
+.grow{transform-box:fill-box;transform-origin:0 50%;animation:growx 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rise{transform-box:fill-box;transform-origin:50% 100%;animation:growy 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important} .draw{stroke-dashoffset:0} .pulse{opacity:0}}
+</style>
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#e4eaf4"/></pattern><clipPath id="c"><rect x="1" y="1" width="998" height="58" rx="14"/></clipPath></defs>
+<rect x=".5" y=".5" width="999" height="59" rx="14" fill="#ffffff" stroke="#d5deeb"/>
+<rect x="1" y="1" width="998" height="58" fill="url(#g)" clip-path="url(#c)"/>
+<text x="32.0" y="36.0" font-size="11" class="m soft" letter-spacing="2.5">SHEET 03 / 07  —  SELECTED WORK</text>
+<text x="968.0" y="36.0" font-size="11" class="m faint" text-anchor="end" letter-spacing="2">CLICK A CARD TO OPEN IT</text>
+</svg>

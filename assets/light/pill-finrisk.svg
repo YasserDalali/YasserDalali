@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 149 30" width="149" height="30" role="img" aria-label="FinRisk demo">
+<style>
+.m{font-family:"YD Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace} .s{font-family:"YD Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif} .d{font-family:"YD Display",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+@font-face{font-family:"YD Mono";font-weight:400;src:url(data:font/woff;base64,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) format("woff")}
+.ink{fill:#0f172a} .soft{fill:#475569} .faint{fill:#8a96a8} .acc{fill:#2563eb}
+.up{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.4s cubic-bezier(.6,0,.2,1) both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.march{stroke-dasharray:3 9;animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-12}}
+.grow{transform-box:fill-box;transform-origin:0 50%;animation:growx 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rise{transform-box:fill-box;transform-origin:50% 100%;animation:growy 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important} .draw{stroke-dashoffset:0} .pulse{opacity:0}}
+</style>
+<rect x=".5" y=".5" width="148" height="29" rx="14.5" fill="#ffffff" stroke="#d5deeb"/>
+<circle cx="16" cy="15" r="3" fill="#2563eb"/>
+<text x="28.0" y="19.0" font-size="10.5" class="m ink" letter-spacing="1.5">FINRISK DEMO</text>
+<text x="135.0" y="19.0" font-size="11" class="m faint" text-anchor="end">↗</text>
+</svg>

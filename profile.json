@@ -1,0 +1,159 @@
+{
+  "name": "Yasser Dalali",
+  "signature": "Y. Dalali",
+  "revision": "2026.11",
+  "accent": { "light": "#2563eb", "dark": "#60a5fa" },
+  "theme": {
+    "light": { "bg": "#ffffff", "ink": "#0f172a", "soft": "#475569", "faint": "#8a96a8",
+               "rule": "#d5deeb", "grid": "#e4eaf4", "fill": "#f5f8fd" },
+    "dark":  { "bg": "#0b1220", "ink": "#e6edf6", "soft": "#94a3b8", "faint": "#64748b",
+               "rule": "#23314a", "grid": "#16223a", "fill": "#101a2d" }
+  },
+
+  "header": {
+    "kicker": "Profile",
+    "coords": "Marrakesh · Morocco",
+    "role": "Software engineer. Cloud-native systems, AI integration, digital transformation.",
+    "greetings": [["hello", "en"], ["مرحبا", "ar"], ["bonjour", "fr"]],
+    "rows": [
+      ["clients ▸", "SiteTran · OCP Group · BCP · Eshterakat · TransAstra"],
+      ["build ▸", "Keel · FinRisk · 5 papers on AI reliability, RAG and PPE detection"]
+    ],
+    "tags": ["Cloud native", "AI integration", "Digital transformation", "Top Rated on Upwork"]
+  },
+
+  "links": [
+    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/yasser-dalali-20b8a027b/" },
+    { "id": "upwork", "label": "Upwork", "url": "https://www.upwork.com/freelancers/~01cf21b368dfbda1df" },
+    { "id": "keel", "label": "Keel demo", "url": "https://microloans-platform.yasser-dalali-personal.workers.dev/" },
+    { "id": "finrisk", "label": "FinRisk demo", "url": "https://finance-kit-bay.vercel.app/" }
+  ],
+
+  "whoami": {
+    "paragraphs": [
+      "I am a software engineer. I take a system from requirements to production: architecture, APIs, data model, front end, tests and deployment. I work across the stack, from Cloudflare Workers and Spring Boot to SvelteKit and React.",
+      "I am looking for opportunities in digital transformation, cloud-native development and AI integration. I like to turn manual processes into reliable software, and to put AI models into products with clear checks around them.",
+      "Clients and internships: SiteTran (an edge translation proxy on Cloudflare, SEO tooling, UI QA), OCP Group (PPE detection with YOLOv8, offline-first SAP maintenance and HSE apps), Banque Centrale Populaire (a credit-analysis dashboard), Eshterakat (a SvelteKit front end typed through OpenAPI) and Trans Astronautica Corporation (React front ends, UI/UX).",
+      "I also build my own products, Keel and FinRisk, and I write papers on AI reliability. I hold a DTS in full-stack development and the Meta Front-End and IBM UI/UX certificates, and I study engineering at EMSI."
+    ],
+    "rows": [
+      ["focus", "cloud native · AI integration · digital transformation"],
+      ["status", "open to new opportunities · Top Rated on Upwork"],
+      ["speaks", "Arabic · French · English"]
+    ]
+  },
+
+  "map": {
+    "title": "system map",
+    "groups": [
+      { "name": "Clients", "items": [
+        { "name": "SiteTran", "sub": "edge proxy · SEO tools · UI QA" },
+        { "name": "OCP Group", "sub": "PPE vision · SAP PWA · HSE app" },
+        { "name": "BCP", "sub": "credit-analysis dashboard" },
+        { "name": "Eshterakat", "sub": "SvelteKit · RTL · OpenAPI" },
+        { "name": "TransAstra", "sub": "Figma → React · UI/UX" }
+      ]},
+      { "name": "Products", "items": [
+        { "name": "Keel", "sub": "lending · Cloudflare Workers · D1", "mark": true },
+        { "name": "FinRisk", "sub": "portfolio risk · Java 21 · React", "mark": true },
+        { "name": "saas-generator", "sub": "npm CLI · Express + TypeScript" }
+      ]},
+      { "name": "Research", "items": [
+        { "name": "Quantization audit", "sub": "MedGemma 4B · prompt injection" },
+        { "name": "ECG agent checks", "sub": "catching wrong tool outputs" },
+        { "name": "Hospital prediction", "sub": "LR · decision trees · XGBoost" },
+        { "name": "Hybrid RAG", "sub": "BM25 + dense · cross-encoder" },
+        { "name": "PPE detection", "sub": "YOLOv8 · phosphate plant" }
+      ]}
+    ],
+    "bus": "one toolkit  —  TypeScript · Svelte · React · Java · Python · Cloudflare",
+    "legend": "live demo"
+  },
+
+  "work_note": "click a card to open it",
+  "work": [
+    { "id": "sitetran", "title": "SiteTran", "kind": "Software engineer · since Oct 2024", "badge": "client",
+      "url": "https://www.sitetran.com",
+      "desc": "I run and extend the edge proxy that serves customer sites as translated, crawlable HTML: custom hostnames, KV routing, edge caching, a bot gateway and a per-IP rate limiter. Before that, UI QA on multilingual and RTL layouts.",
+      "tags": ["Cloudflare Workers", "KV", "Durable Objects", "Node.js", "MySQL"] },
+    { "id": "ocp", "title": "OCP Group", "kind": "Engineering intern · AI, digital", "badge": "internship",
+      "desc": "Trained YOLOv8n for PPE detection at a phosphate plant (mAP@50 0.68), with ByteTrack in a Streamlit app. Designed an offline-first React PWA for SAP maintenance notifications, and moved an HSE platform to Firebase.",
+      "tags": ["YOLOv8", "ByteTrack", "React PWA", "IndexedDB", "SAP OData", "Firebase"] },
+    { "id": "eshterakat", "title": "Eshterakat", "kind": "Frontend developer · Kuwait", "badge": "client",
+      "desc": "Turned Figma designs into pixel-perfect SvelteKit pages with Tailwind. Typed the REST calls from the OpenAPI contract, defined that contract with the backend team, and built Arabic RTL and English LTR layouts.",
+      "tags": ["SvelteKit", "Tailwind", "TypeScript", "OpenAPI", "Redoc"] },
+    { "id": "bcp", "title": "Banque Centrale Populaire", "kind": "Project intern · Marrakesh", "badge": "internship",
+      "desc": "An internal dashboard for credit-score analysis and recommendations: charts, advanced tables, calendar scheduling, and data import and export. It runs on the local network for secure agency use.",
+      "tags": ["Dashboard", "Charts", "Data tables", "Import / export"] },
+    { "id": "transastra", "title": "Trans Astronautica Corp.", "kind": "UI/UX consultant · front end", "badge": "client",
+      "desc": "Built production interfaces from Figma in React. Made mockups, personas and user flows, checked UI consistency with Gestalt principles, and ran A/B tests to choose between designs.",
+      "tags": ["React", "Figma", "UX research", "A/B testing"] },
+    { "id": "keel", "title": "Keel", "kind": "Serverless lending platform", "badge": "live demo",
+      "url": "https://github.com/YasserDalali/Keel",
+      "desc": "Small-business loans from $500 to $10,000 on one Cloudflare Worker. Domain-driven design, ports and domain events, identity checks, bank linking, an officer review queue and a daily scheduler.",
+      "tags": ["TypeScript", "Hono", "D1", "KV", "R2", "React", "Vitest"] },
+    { "id": "finrisk", "title": "FinRisk", "kind": "Portfolio risk for cautious investors", "badge": "live demo",
+      "url": "https://github.com/YasserDalali/financeKit",
+      "desc": "Shows how concentrated a portfolio is, how much holdings overlap and move together, and what ETFs really hold. Five lenses: risk, fundamentals, valuation, stress tests and market intelligence.",
+      "tags": ["Java 21", "PostgreSQL", "Flyway", "React 19", "Vercel", "Render"] },
+    { "id": "rag", "title": "Hybrid RAG benchmark", "kind": "Code for the GAST'26 paper", "badge": "repo",
+      "url": "https://github.com/YasserDalali/research-paper",
+      "desc": "A retrieval pipeline that mixes keyword and dense search, then reranks with a cross-encoder. A benchmark with adversarial data injection measures how reliable and accurate the answers stay.",
+      "tags": ["Python", "LangGraph", "FAISS", "BM25"] }
+  ],
+
+  "papers": {
+    "title": "papers",
+    "items": [
+      { "venue": "EICHA'27", "note": "new · paper 1",
+        "title": "Does Clinical Prompt-Injection Resistance Survive Quantization? A Paired Audit of MedGemma 4B" },
+      { "venue": "EICHA'27", "note": "new · paper 2",
+        "title": "Can Small ECG Agents Catch Wrong Tool Outputs? Reliability Signals and Their Limits" },
+      { "venue": "EICHA'27", "note": "new · paper 3",
+        "title": "Does Nonlinearity Pay? A Controlled Benchmark of Logistic Regression, Decision Trees, and XGBoost for Hospital Operational Prediction Under Equal Tuning Budgets" },
+      { "venue": "GAST'26", "note": "retrieval",
+        "title": "Hybrid Retrieval Augmented Generation with Cross-Encoder Reranking: A Reproducible Benchmarking Study" },
+      { "venue": "I2CEAI'26", "note": "computer vision",
+        "title": "Site-Specific Fine-Tuning of a Lightweight Detector for PPE Detection at a Phosphate Chemical Plant: A Controlled Evaluation" }
+    ]
+  },
+
+  "telemetry": {
+    "languages_title": "Languages · by bytes",
+    "languages": [["JavaScript", 41], ["Python", 39], ["TypeScript", 8], ["HTML", 3], ["CSS", 3], ["PHP", 2]],
+    "languages_note": "repos I own on GitHub · notebooks left out",
+    "years_title": "GitHub contributions",
+    "years": [[2023, 7], [2024, 467], [2025, 458], [2026, 330]],
+    "years_note": "2026 to date · client repos are not on GitHub",
+    "totals_title": "Totals",
+    "totals": [["61", "public repositories"], ["1,262", "GitHub contributions"], ["5", "papers"], ["5", "clients and internships"]]
+  },
+
+  "route": {
+    "title": "the route so far",
+    "events": [
+      { "when": "JAN 2024", "title": "Career start", "sub": "AutoDigital · remote" },
+      { "when": "OCT 2024", "title": "Joined SiteTran", "sub": "UI QA, then engineering" },
+      { "when": "2025", "title": "Meta certificate", "sub": "Front-End Developer" },
+      { "when": "AUG 2025", "title": "DTS graduation", "sub": "ISGI · full-stack option" },
+      { "when": "SEP 2025", "title": "Joined EMSI", "sub": "engineering · IT and networks" },
+      { "when": "NOW", "title": "Open to new roles", "sub": "cloud · AI · digital transformation" }
+    ]
+  },
+
+  "stack": [
+    ["languages", ["TypeScript", "JavaScript", "Python", "Java", "SQL", "C#"]],
+    ["cloud", ["Cloudflare Workers", "KV", "D1", "R2", "Durable Objects", "Docker", "Vercel", "Render"]],
+    ["backend", ["Node.js", "Express", "Hono", "Spring Boot", "FastAPI", "Firebase"]],
+    ["frontend", ["SvelteKit", "React 19", "Tailwind", "Vite", "shadcn/ui", "ECharts", "PWA"]],
+    ["data", ["MySQL", "PostgreSQL", "Redis", "MongoDB", "IndexedDB", "FAISS"]],
+    ["ai", ["YOLOv8", "ByteTrack", "MedGemma", "LangGraph", "XGBoost", "Gemini"]],
+    ["design · api", ["Figma", "OpenAPI", "Redoc", "Postman", "Playwright", "LaTeX"]]
+  ],
+
+  "footer": {
+    "status": "open to new roles",
+    "note": "digital transformation · cloud-native development · AI integration",
+    "title_block": [["drawn", "Y. Dalali"], ["sheet", ""], ["rev", "2026.11"]]
+  }
+}
