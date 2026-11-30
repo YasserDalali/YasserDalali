@@ -33,6 +33,8 @@ def chrome(url, png, w, h, budget=None):
 
 
 def data_uri(path):
+    if path.suffix == ".gif":  # shown as its first frame
+        return "data:image/gif;base64," + base64.b64encode(path.read_bytes()).decode()
     s = path.read_text().replace("</svg>", STATIC)
     return "data:image/svg+xml;base64," + base64.b64encode(s.encode()).decode()
 
