@@ -559,10 +559,9 @@ def main():
          ("projects", "projects", "projects", "Projects: " + "; ".join(w["title"] for w in P["work"]), "svg")]
     if P.get("papers"):
         S.append(("papers", "papers", "papers", "Papers: " + "; ".join(r["title"] for r in P["papers"]["items"]), "svg"))
-    S += [("telemetry", "telemetry", "telemetry", "Languages by bytes, contributions per year, totals", "svg"),
-          ("route", "the route", "route", "Timeline: " + "; ".join(f"{e['when']} {e['title']}" for e in P["route"]["events"]), "svg")]
+    S += [("route", "the route", "route", "Timeline: " + "; ".join(f"{e['when']} {e['title']}" for e in P["route"]["events"]), "svg")]
     build = {"whoami": whoami, "map": stack_map, "projects": projects, "papers": papers,
-             "telemetry": telemetry, "route": route}
+             "route": route}
     for theme, t in THEMES.items():
         A = P["accent"][theme]
         out = ROOT / "assets" / theme
