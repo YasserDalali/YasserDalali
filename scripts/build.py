@@ -280,53 +280,62 @@ def whoami(t, A, P):
 
 
 def stack_map(t, A, P):
-    """The stack as a network graph: category hubs with their tools around them."""
-    import math
+    """The stack as a monochrome grid: one cell per category, page type, hairline rules.
+
+    Category colour came out of the earlier graph version and read as noise, so the
+    grouping is carried by the labels, the column rules and the alignment instead.
+    Items are placed one by one so the dot separators keep a real gap.
+    """
     G = P["graph"]
-    nodes = {n["id"]: n for n in G["nodes"]}
-    edges = [tuple(e) for e in G["edges"]]
-    H_ = 600.0
-    COL = {"lang": "#2563eb", "front": "#7c3aed", "back": "#0d9488", "cloud": "#b45309",
-           "ai": "#be123c", "integ": "#64748b", "craft": "#15803d"}
-    if t["bg"] != "#ffffff":
-        COL = {"lang": "#3b82f6", "front": "#8b5cf6", "back": "#14b8a6", "cloud": "#f59e0b",
-               "ai": "#f43f5e", "integ": "#94a3b8", "craft": "#22c55e"}
-    hub = {"lang": (505, 300), "front": (205, 150), "back": (205, 450),
-           "cloud": (460, 120), "ai": (795, 170), "integ": (795, 420), "craft": (585, 495)}
-    pos, side = {}, {}
-    for h, (hx, hy) in hub.items():
-        pos[h] = (hx, hy)
-        tools = [n["id"] for n in nodes.values() if n["group"] == h and n["weight"] < 3]
-        base = math.atan2(hy - H_ / 2, hx - W / 2)
-        if h == "cloud":
-            base = math.pi / 2
-        spread = math.radians(150)
-        for i, tl in enumerate(tools):
-            ang = base + (0 if len(tools) == 1 else -spread / 2 + spread * i / (len(tools) - 1))
-            r = 112
-            x, y = hx + r * math.cos(ang), hy + r * math.sin(ang)
-            x = min(W - PAD - 96, max(PAD + 96, x))
-            y = min(H_ - 30, max(28, y))
-            pos[tl] = (x, y)
-            side[tl] = 1 if math.cos(ang) >= -0.2 else -1
-    o = svg_open(t, A, int(H_), "Stack network: " + "; ".join(
-        n["label"] for n in nodes.values() if n["weight"] == 3))
-    for u, v in edges:
-        x1, y1 = pos[u]; x2, y2 = pos[v]
-        o.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
-                 f'stroke="{t["faint"]}" stroke-width="0.9" opacity="0.5"/>')
-    for k, n in nodes.items():
-        x, y = pos[k]
-        col = COL[n["group"]]
-        r = 30 if n["weight"] == 3 else (16 if n["weight"] == 2 else 12)
-        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{col}" opacity="0.92"/>')
-        if n["weight"] == 3:
-            parts = wrap(n["label"], 8.2, r * 1.85, mono=True)
-            for j, part in enumerate(parts):
-                o.append(T(x, y + 3.2 + (j - (len(parts) - 1) / 2) * 9.6, part, 8.2, "inv", anchor="middle", ls=0.3))
-        else:
-            s = side[k]
-            o.append(T(x + s * (r + 7), y + 3.2, n["label"], 10, "soft", anchor="end" if s < 0 else None))
+    heads = [n for n in G["nodes"] if n["weight"] == 3]
+    items = {h["group"]: [m["label"] for m in G["nodes"]
+                          if m["group"] == h["group"] and m["weight"] < 3] for h in heads}
+    cols, gap, size, lead = 4, 26, 13.5, 20
+    cw = (W - 2 * PAD - gap * (cols - 1)) / cols
+    note = ("Shared across groups: TypeScript, PostgreSQL and Docker also sit on back end; "
+            "Python also on AI; JavaScript also on front end.")
+    note_lines = wrap(note, 10.5, W - 2 * PAD, mono=True)
+
+    def flow(x, y, its):
+        """Place items left to right with a dot between, wrapping inside the cell."""
+        out, cx, cy, first = [], x, y, True
+        for it in its:
+            w = tw(it, size, mono=False)
+            if not first and cx + 16 + w > x + cw:
+                cy += lead
+                cx, first = x, True
+            if not first:
+                out.append(T(cx + 5, cy, "·", size, "faint"))
+                cx += 16
+            out.append(T(cx, cy, it, size, "soft", font="s"))
+            cx += w
+            first = False
+        return out, int(round((cy - y) / lead)) + 1
+
+    laid = []
+    for i in range(0, len(heads), cols):
+        row = []
+        for h in heads[i:i + cols]:
+            body, nl = flow(0, 0, items[h["group"]])
+            row.append((h["label"], items[h["group"]], nl))
+        laid.append(row)
+    heights = [26 + max(c[2] for c in row) * lead + 16 for row in laid]
+    h = 12 + sum(heights) + 30 + len(note_lines) * 15 + 8
+    o = svg_open(t, A, h, "Stack: " + "; ".join(f"{c[0]}: {', '.join(c[1])}" for r in laid for c in r))
+    y = 12
+    for ri, row in enumerate(laid):
+        for ci, (name, its, _) in enumerate(row):
+            x = PAD + ci * (cw + gap)
+            o.append(T(x, y + 12, name.upper(), 10.5, "faint", ls=1.5))
+            body, _ = flow(x, y + 36, its)
+            o.extend(body)
+        y += heights[ri]
+    bottom = y - 20
+    for ci in range(1, cols):
+        x = PAD + ci * (cw + gap) - gap / 2
+        o.append(f'<line x1="{x:.1f}" y1="14" x2="{x:.1f}" y2="{bottom:.1f}" stroke="{t["rule"]}"/>')
+    for j, ln in enumerate(note_lines):
+        o.append(T(PAD, y + 20 + j * 15, ln, 10.5, "faint"))
     o.append("</svg>")
     return "\n".join(o)
 
@@ -561,16 +570,18 @@ def main():
         THEMES[name] = {**THEMES[name], **over}
     load_fonts()
     S = [("whoami", "whoami", "whoami", "About: " + " ".join(P["whoami"]["paragraphs"])[:400], "svg"),
-         ("map", "stack", "stack", "Stack map: " + "; ".join(f"{c['name']}: {', '.join(c['items'])}"
-                                                              for c in P["map"]["categories"]), "png"),
+         ("map2", "stack", "stack", "Stack: " + "; ".join(
+             f"{n['label']}: " + ", ".join(m["label"] for m in P["graph"]["nodes"]
+                                           if m["group"] == n["group"] and m["weight"] < 3)
+             for n in P["graph"]["nodes"] if n["weight"] == 3), "png"),
          ("projects", "projects", "projects", "Projects: " + "; ".join(w["title"] for w in P["work"]), "svg")]
     if P.get("reviews"):
-        S.append(("reviews", "reviews", "reviews",
+        S.append(("reviews2", "reviews", "reviews",
                   "Client reviews: " + "; ".join(r["title"] for r in P["reviews"]["items"]), "svg"))
     if P.get("papers"):
         S.append(("papers", "papers", "papers", "Papers: " + "; ".join(r["title"] for r in P["papers"]["items"]), "svg"))
     S += [("route", "the route", "route", "Timeline: " + "; ".join(f"{e['when']} {e['title']}" for e in P["route"]["events"]), "svg")]
-    build = {"whoami": whoami, "map": stack_map, "projects": projects, "reviews": reviews, "papers": papers,
+    build = {"whoami": whoami, "map2": stack_map, "projects": projects, "reviews2": reviews, "papers": papers,
              "route": route}
     for theme, t in THEMES.items():
         A = P["accent"][theme]

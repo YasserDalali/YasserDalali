@@ -511,7 +511,7 @@
       },
       {
         "id": "Spring Boot",
-        "label": "Spring",
+        "label": "Spring Boot",
         "group": "back",
         "weight": 2
       },
@@ -523,7 +523,7 @@
       },
       {
         "id": "Cloudflare Workers",
-        "label": "CF Workers",
+        "label": "Cloudflare Workers",
         "group": "cloud",
         "weight": 2
       },
@@ -553,13 +553,13 @@
       },
       {
         "id": "computer vision",
-        "label": "vision",
+        "label": "computer vision",
         "group": "ai",
         "weight": 2
       },
       {
         "id": "fine-tuning",
-        "label": "fine-tune",
+        "label": "fine-tuning",
         "group": "ai",
         "weight": 2
       },
