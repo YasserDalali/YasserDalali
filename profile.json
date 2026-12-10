@@ -8,7 +8,7 @@
     "role": "Software engineer. Cloud-native systems, AI integration, digital transformation.",
     "greetings": [["hello", "en"], ["مرحبا", "ar"], ["bonjour", "fr"]],
     "rows": [
-      ["clients", "SiteTran · OCP Group · BCP · Eshterakat · TransAstra"],
+      ["experience", "SiteTran · internships at OCP, BCP, Eshterakat, TransAstra"],
       ["papers", "5 papers on AI reliability, retrieval and PPE detection"]
     ],
     "tags": ["Cloud native", "AI integration", "Digital transformation", "Top Rated on Upwork"]
@@ -23,7 +23,7 @@
     "paragraphs": [
       "I am a software engineer. I take a system from requirements to production: architecture, APIs, data model, front end, tests and deployment. I work across the stack, from Cloudflare Workers and Spring Boot to SvelteKit and React.",
       "I am looking for opportunities in digital transformation, cloud-native development and AI integration. I turn manual processes into reliable software. I put AI models into products, with clear checks around them.",
-      "My clients and internships: SiteTran, OCP Group, Banque Centrale Populaire, Eshterakat and Trans Astronautica Corporation. I also write papers on AI reliability.",
+      "I work at SiteTran, on the edge translation proxy. OCP Group, Banque Centrale Populaire, Eshterakat and Trans Astronautica were internships and contract work, not staff roles. I also write papers on AI reliability.",
       "I hold a DTS in full-stack development, and the Meta Front-End and IBM UI/UX certificates. I study engineering at EMSI."
     ],
     "rows": [
@@ -37,14 +37,13 @@
     "center": "Yasser Dalali",
     "center_sub": "stack · category → tools",
     "categories": [
-      { "name": "Languages", "items": ["TypeScript", "JavaScript", "Python", "Java", "SQL", "C#"] },
-      { "name": "Frontend", "items": ["SvelteKit", "React", "Tailwind", "Vite", "PWA"] },
-      { "name": "Backend", "items": ["Node.js", "Express", "Hono", "Spring Boot", "FastAPI"] },
-      { "name": "Cloud", "items": ["Cloudflare Workers", "KV", "D1", "R2", "Durable Objects", "Docker"] },
-      { "name": "Data", "items": ["MySQL", "PostgreSQL", "Redis", "MongoDB", "Firebase"] },
-      { "name": "AI", "items": ["YOLOv8", "ByteTrack", "MedGemma", "LangGraph", "XGBoost"] },
-      { "name": "Integration", "items": ["SAP OData", "REST", "OpenAPI", "Redoc", "Chrome MV3"] },
-      { "name": "Design · QA", "items": ["Figma", "Postman", "Playwright", "Vitest", "RTL QA"] }
+      { "name": "Languages", "items": ["TypeScript", "Python", "Java", "JavaScript", "SQL", "C#"] },
+      { "name": "Front end", "items": ["React", "SvelteKit", "Tailwind", "Vite", "PWAs"] },
+      { "name": "Back end", "items": ["Node.js", "Spring Boot", "FastAPI", "REST and OpenAPI"] },
+      { "name": "Cloud · data", "items": ["Cloudflare Workers", "Docker", "PostgreSQL", "MongoDB", "Redis"] },
+      { "name": "AI", "items": ["fine-tuning", "computer vision", "retrieval and RAG", "agent workflows", "evaluation"] },
+      { "name": "Integration", "items": ["SAP OData", "OAuth", "webhooks", "Chrome extensions"] },
+      { "name": "Craft", "items": ["Figma", "Playwright", "Vitest", "Postman", "CI"] }
     ]
   },
 
@@ -53,8 +52,8 @@
       "desc": "I run and extend the edge proxy that serves customer sites as translated, crawlable HTML. It uses custom hostnames, KV routing, edge caching, a bot gateway and a per-IP rate limiter. Before this role, I did UI QA on multilingual and RTL layouts.",
       "tags": ["Cloudflare Workers", "KV", "Durable Objects", "Node.js", "MySQL"] },
     { "id": "ocp", "title": "OCP Group", "kind": "Engineering intern · Jul 2026",
-      "desc": "I trained YOLOv8n for PPE detection at a phosphate plant (mAP@50 0.68), with ByteTrack in a Streamlit app. I designed an offline-first React PWA for SAP maintenance notifications. I moved an HSE platform to Firebase.",
-      "tags": ["YOLOv8", "ByteTrack", "React PWA", "IndexedDB", "SAP OData", "Firebase"] },
+      "desc": "I fine-tuned a lightweight detector for PPE detection at a phosphate plant (0.68 mAP@50), with multi-object tracking in a Streamlit app. I designed an offline-first React PWA for SAP maintenance notifications. I moved an HSE platform to Firebase.",
+      "tags": ["Computer vision", "React PWA", "IndexedDB", "SAP OData", "Firebase"] },
     { "id": "eshterakat", "title": "Eshterakat", "kind": "Frontend developer · 2025",
       "desc": "I turned Figma designs into pixel-perfect SvelteKit pages with Tailwind. I typed the REST calls from the OpenAPI contract, and I defined that contract with the backend team. I built Arabic RTL and English LTR layouts.",
       "tags": ["SvelteKit", "Tailwind", "TypeScript", "OpenAPI", "Redoc"] },
@@ -86,26 +85,28 @@
 
   "telemetry": {
     "languages_title": "Languages · by bytes",
-    "languages": [["JavaScript", 41], ["Python", 39], ["TypeScript", 8], ["HTML", 3], ["CSS", 3], ["PHP", 2]],
+    "languages": [["Python", 73], ["TypeScript", 12], ["HTML", 5], ["JavaScript", 3], ["Java", 3], ["TeX", 3]],
     "languages_note": "repos I own on GitHub · notebooks left out",
     "years_title": "GitHub contributions",
-    "years": [[2023, 7], [2024, 467], [2025, 458], [2026, 330]],
+    "years": [[2024, 115], [2025, 248], [2026, 370]],
     "years_note": "2026 to date · client repos are not on GitHub",
     "totals_title": "Totals",
-    "totals": [["61", "public repositories"], ["1,262", "GitHub contributions"], ["5", "papers"], ["5", "clients and internships"]]
+    "totals": [["17", "public repositories"], ["733", "GitHub contributions"], ["5", "papers"], ["5", "clients and internships"]]
   },
 
   "route": {
     "events": [
       { "when": "JUL 2023", "title": "Started the DTS at ISGI", "sub": "digital development · full-stack option" },
-      { "when": "JAN 2024", "title": "Career start", "sub": "AutoDigital · remote" },
-      { "when": "OCT 2024", "title": "Joined SiteTran", "sub": "UI QA, then software engineering" },
+      { "when": "JAN 2024", "title": "Career start", "sub": "AutoDigital · remote · web development" },
+      { "when": "OCT 2024", "title": "Joined SiteTran", "sub": "UI QA on multilingual and RTL sites → engineering" },
+      { "when": "2024 – 25", "title": "Trans Astronautica", "sub": "React interfaces from Figma · personas · A/B tests" },
       { "when": "FEB 2025", "title": "BCP internship", "sub": "credit-analysis dashboard · Marrakesh" },
+      { "when": "2025", "title": "Eshterakat", "sub": "SvelteKit pages from Figma · Arabic RTL and English" },
       { "when": "2025", "title": "Meta Front-End certificate", "sub": "Meta · Coursera" },
-      { "when": "AUG 2025", "title": "DTS graduation", "sub": "ISGI · full-stack option" },
+      { "when": "AUG 2025", "title": "DTS graduation", "sub": "ISGI · full-stack development" },
       { "when": "SEP 2025", "title": "Joined EMSI", "sub": "engineering · IT and networks" },
-      { "when": "MAR 2026", "title": "Research career start", "sub": "hybrid RAG · GAST'26" },
-      { "when": "JUL 2026", "title": "OCP internship", "sub": "AI and digitalization · Safi" },
+      { "when": "MAR 2026", "title": "Research career start", "sub": "hybrid retrieval benchmark · GAST'26" },
+      { "when": "JUL 2026", "title": "OCP internship", "sub": "computer vision and digitalisation · Safi" },
       { "when": "NOW", "title": "Open to new roles", "sub": "cloud · AI · digital transformation" }
     ]
   },

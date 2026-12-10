@@ -555,7 +555,7 @@ def main():
     load_fonts()
     S = [("whoami", "whoami", "whoami", "About: " + " ".join(P["whoami"]["paragraphs"])[:400], "svg"),
          ("map", "stack", "stack", "Stack map: " + "; ".join(f"{c['name']}: {', '.join(c['items'])}"
-                                                              for c in P["map"]["categories"]), "gif"),
+                                                              for c in P["map"]["categories"]), "png"),
          ("projects", "projects", "projects", "Projects: " + "; ".join(w["title"] for w in P["work"]), "svg")]
     if P.get("papers"):
         S.append(("papers", "papers", "papers", "Papers: " + "; ".join(r["title"] for r in P["papers"]["items"]), "svg"))

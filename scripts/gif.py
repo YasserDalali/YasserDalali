@@ -44,16 +44,16 @@ def render(theme):
                             "s.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=T[k]}))</script></body></html>")
             rows = -(-PER_SHOT // COLS)
             sheet = tmp / f"b{b}.png"
-            subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                            "--virtual-time-budget=1000", f"--force-device-scale-factor={SCALE}",
+            subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={tmp}/prof{b}",
+                            "--virtual-time-budget=1000", "--disable-dev-shm-usage", f"--force-device-scale-factor={SCALE}",
                             f"--window-size={COLS * w},{rows * h}", f"--screenshot={sheet}", page.as_uri()],
                             check=True, capture_output=True)
-            subprocess.run(["convert", str(sheet), "-crop", f"{w * SCALE}x{h * SCALE}", "+repage",
+            subprocess.run(["magick", str(sheet), "-crop", f"{w * SCALE}x{h * SCALE}", "+repage",
                             str(tmp / f"b{b}-%02d.png")], check=True)
             for k, i in enumerate(frames):  # tiles come out in row-major order, like the grid
                 (tmp / f"b{b}-{k:02d}.png").rename(tmp / f"f{i:04d}.png")
 
-        with ThreadPoolExecutor(4) as ex:
+        with ThreadPoolExecutor(2) as ex:
             list(ex.map(lambda a: shot(*a), enumerate(batches)))
         out = src.with_suffix(".gif")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{tmp}/f%04d.png",
