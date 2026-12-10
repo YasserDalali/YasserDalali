@@ -421,6 +421,36 @@ def projects(t, A, P):
     return "\n".join(o)
 
 
+def reviews(t, A, P):
+    """Client reviews as a carousel: one full card, the next peeking at the edge."""
+    R = P["reviews"]["items"]
+    n = len(R)
+    CW, GAP, CH = 848, 24, 208
+    h = 34 + CH
+    o = svg_open(t, A, h, "Client reviews: " + "; ".join(r["title"] for r in R))
+    o.append(T(W - PAD, 16, f"01 / {n:02d}", 10.5, "faint", anchor="end", ls=1.5))
+    bw, xb = 16, W - PAD - tw(f"01 / {n:02d}", 10.5, ls=1.5) - 16
+    for i in range(n):
+        o.append(f'<rect x="{xb-(i+1)*(bw+5):.1f}" y="10" width="{bw}" height="2" rx="1" fill="{A if i == 0 else t["rule"]}"/>')
+    for i, r in enumerate(R[:2]):
+        x, y = PAD + i * (CW + GAP), 30
+        o.append(f'<rect x="{x}" y="{y}" width="{CW}" height="{CH}" rx="12" fill="{t["bg"]}" stroke="{t["rule"]}"/>')
+        for k in range(5):
+            o.append(f'<circle cx="{x+30+k*13}" cy="{y+30}" r="3" fill="{A}"/>')
+        o.append(T(x + CW - 28, y + 34, f"{r['rating']:.1f}", 11, "faint", anchor="end"))
+        lines = wrap('"' + r["quote"] + '"', 13, CW - 56, mono=False)
+        if len(lines) > 5:
+            lines = lines[:5]
+            lines[-1] = lines[-1].rstrip('"') + '…"'
+        for j, ln in enumerate(lines):
+            o.append(T(x + 28, y + 62 + j * 19, ln, 13, "soft", font="s", delay=0.06 * i))
+        o.append(rule(t, x + 28, y + CH - 44, x + CW - 28))
+        o.append(T(x + 28, y + CH - 22, fit(r["title"], 11, CW - 260, where="review title"), 11, "ink"))
+        o.append(T(x + CW - 28, y + CH - 22, f"{r['source']} · {r['when']}", 10.5, "faint", anchor="end", ls=1))
+    o.append("</svg>")
+    return "\n".join(o)
+
+
 def papers(t, A, P):
     items = P["papers"]["items"]
     tx = 196
@@ -557,10 +587,13 @@ def main():
          ("map", "stack", "stack", "Stack map: " + "; ".join(f"{c['name']}: {', '.join(c['items'])}"
                                                               for c in P["map"]["categories"]), "png"),
          ("projects", "projects", "projects", "Projects: " + "; ".join(w["title"] for w in P["work"]), "svg")]
+    if P.get("reviews"):
+        S.append(("reviews", "reviews", "reviews",
+                  "Client reviews: " + "; ".join(r["title"] for r in P["reviews"]["items"]), "svg"))
     if P.get("papers"):
         S.append(("papers", "papers", "papers", "Papers: " + "; ".join(r["title"] for r in P["papers"]["items"]), "svg"))
     S += [("route", "the route", "route", "Timeline: " + "; ".join(f"{e['when']} {e['title']}" for e in P["route"]["events"]), "svg")]
-    build = {"whoami": whoami, "map": stack_map, "projects": projects, "papers": papers,
+    build = {"whoami": whoami, "map": stack_map, "projects": projects, "reviews": reviews, "papers": papers,
              "route": route}
     for theme, t in THEMES.items():
         A = P["accent"][theme]

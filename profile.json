@@ -1,24 +1,56 @@
 {
   "name": "Yasser Dalali",
-  "accent": { "light": "#2563eb", "dark": "#58a6ff" },
-
+  "accent": {
+    "light": "#2563eb",
+    "dark": "#58a6ff"
+  },
   "header": {
     "kicker": "Profile",
     "coords": "Marrakesh · Morocco",
     "role": "Software engineer. Cloud-native systems, AI integration, digital transformation.",
-    "greetings": [["hello", "en"], ["مرحبا", "ar"], ["bonjour", "fr"]],
-    "rows": [
-      ["experience", "SiteTran · internships at OCP, BCP, Eshterakat, TransAstra"],
-      ["papers", "5 papers on AI reliability, retrieval and PPE detection"]
+    "greetings": [
+      [
+        "hello",
+        "en"
+      ],
+      [
+        "مرحبا",
+        "ar"
+      ],
+      [
+        "bonjour",
+        "fr"
+      ]
     ],
-    "tags": ["Cloud native", "AI integration", "Digital transformation", "Top Rated on Upwork"]
+    "rows": [
+      [
+        "experience",
+        "SiteTran · internships at OCP, BCP, Eshterakat, TransAstra"
+      ],
+      [
+        "papers",
+        "5 papers on AI reliability, retrieval and PPE detection"
+      ]
+    ],
+    "tags": [
+      "Cloud native",
+      "AI integration",
+      "Digital transformation",
+      "Top Rated on Upwork"
+    ]
   },
-
   "links": [
-    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/yasser-dalali-20b8a027b/" },
-    { "id": "upwork", "label": "Upwork", "url": "https://www.upwork.com/freelancers/~01cf21b368dfbda1df" }
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/yasser-dalali-20b8a027b/"
+    },
+    {
+      "id": "upwork",
+      "label": "Upwork",
+      "url": "https://www.upwork.com/freelancers/~01cf21b368dfbda1df"
+    }
   ],
-
   "whoami": {
     "paragraphs": [
       "I am a software engineer. I take a system from requirements to production: architecture, APIs, data model, front end, tests and deployment. I work across the stack, from Cloudflare Workers and Spring Boot to SvelteKit and React.",
@@ -27,92 +59,364 @@
       "I hold a DTS in full-stack development, and the Meta Front-End and IBM UI/UX certificates. I study engineering at EMSI."
     ],
     "rows": [
-      ["focus", "cloud native · AI integration · digital transformation"],
-      ["status", "open to new opportunities · Top Rated on Upwork"],
-      ["speaks", "Arabic · French · English"]
+      [
+        "focus",
+        "cloud native · AI integration · digital transformation"
+      ],
+      [
+        "status",
+        "open to new opportunities · Top Rated on Upwork"
+      ],
+      [
+        "speaks",
+        "Arabic · French · English"
+      ]
     ]
   },
-
   "map": {
     "center": "Yasser Dalali",
     "center_sub": "stack · category → tools",
     "categories": [
-      { "name": "Languages", "items": ["TypeScript", "Python", "Java", "JavaScript", "SQL", "C#"] },
-      { "name": "Front end", "items": ["React", "SvelteKit", "Tailwind", "Vite", "PWAs"] },
-      { "name": "Back end", "items": ["Node.js", "Spring Boot", "FastAPI", "REST and OpenAPI"] },
-      { "name": "Cloud · data", "items": ["Cloudflare Workers", "Docker", "PostgreSQL", "MongoDB", "Redis"] },
-      { "name": "AI", "items": ["fine-tuning", "computer vision", "retrieval and RAG", "agent workflows", "evaluation"] },
-      { "name": "Integration", "items": ["SAP OData", "OAuth", "webhooks", "Chrome extensions"] },
-      { "name": "Craft", "items": ["Figma", "Playwright", "Vitest", "Postman", "CI"] }
+      {
+        "name": "Languages",
+        "items": [
+          "TypeScript",
+          "Python",
+          "Java",
+          "JavaScript",
+          "SQL",
+          "C#"
+        ]
+      },
+      {
+        "name": "Front end",
+        "items": [
+          "React",
+          "SvelteKit",
+          "Tailwind",
+          "Vite",
+          "PWAs"
+        ]
+      },
+      {
+        "name": "Back end",
+        "items": [
+          "Node.js",
+          "Spring Boot",
+          "FastAPI",
+          "REST and OpenAPI"
+        ]
+      },
+      {
+        "name": "Cloud · data",
+        "items": [
+          "Cloudflare Workers",
+          "Docker",
+          "PostgreSQL",
+          "MongoDB",
+          "Redis"
+        ]
+      },
+      {
+        "name": "AI",
+        "items": [
+          "fine-tuning",
+          "computer vision",
+          "retrieval and RAG",
+          "agent workflows",
+          "evaluation"
+        ]
+      },
+      {
+        "name": "Integration",
+        "items": [
+          "SAP OData",
+          "OAuth",
+          "webhooks",
+          "Chrome extensions"
+        ]
+      },
+      {
+        "name": "Craft",
+        "items": [
+          "Figma",
+          "Playwright",
+          "Vitest",
+          "Postman",
+          "CI"
+        ]
+      }
     ]
   },
-
   "work": [
-    { "id": "sitetran", "title": "SiteTran", "kind": "Software engineer · 2024 – now",
+    {
+      "id": "sitetran",
+      "title": "SiteTran",
+      "kind": "Software engineer · 2024 – now",
       "desc": "I run and extend the edge proxy that serves customer sites as translated, crawlable HTML. It uses custom hostnames, KV routing, edge caching, a bot gateway and a per-IP rate limiter. Before this role, I did UI QA on multilingual and RTL layouts.",
-      "tags": ["Cloudflare Workers", "KV", "Durable Objects", "Node.js", "MySQL"] },
-    { "id": "ocp", "title": "OCP Group", "kind": "Engineering intern · Jul 2026",
+      "tags": [
+        "Cloudflare Workers",
+        "KV",
+        "Durable Objects",
+        "Node.js",
+        "MySQL"
+      ]
+    },
+    {
+      "id": "ocp",
+      "title": "OCP Group",
+      "kind": "Engineering intern · Jul 2026",
       "desc": "I fine-tuned a lightweight detector for PPE detection at a phosphate plant (0.68 mAP@50), with multi-object tracking in a Streamlit app. I designed an offline-first React PWA for SAP maintenance notifications. I moved an HSE platform to Firebase.",
-      "tags": ["Computer vision", "React PWA", "IndexedDB", "SAP OData", "Firebase"] },
-    { "id": "eshterakat", "title": "Eshterakat", "kind": "Frontend developer · 2025",
+      "tags": [
+        "Computer vision",
+        "React PWA",
+        "IndexedDB",
+        "SAP OData",
+        "Firebase"
+      ]
+    },
+    {
+      "id": "eshterakat",
+      "title": "Eshterakat",
+      "kind": "Frontend developer · 2025",
       "desc": "I turned Figma designs into pixel-perfect SvelteKit pages with Tailwind. I typed the REST calls from the OpenAPI contract, and I defined that contract with the backend team. I built Arabic RTL and English LTR layouts.",
-      "tags": ["SvelteKit", "Tailwind", "TypeScript", "OpenAPI", "Redoc"] },
-    { "id": "bcp", "title": "Banque Centrale Populaire", "kind": "Project intern · Feb 2025",
+      "tags": [
+        "SvelteKit",
+        "Tailwind",
+        "TypeScript",
+        "OpenAPI",
+        "Redoc"
+      ]
+    },
+    {
+      "id": "bcp",
+      "title": "Banque Centrale Populaire",
+      "kind": "Project intern · Feb 2025",
       "desc": "I built an internal dashboard for credit-score analysis and recommendations. It has charts, advanced tables, calendar scheduling, and data import and export. It runs on the local network for secure agency use.",
-      "tags": ["Dashboard", "Charts", "Data tables", "Import and export"] },
-    { "id": "transastra", "title": "Trans Astronautica Corp.", "kind": "UI/UX and front end · 2024 – 25",
+      "tags": [
+        "Dashboard",
+        "Charts",
+        "Data tables",
+        "Import and export"
+      ]
+    },
+    {
+      "id": "transastra",
+      "title": "Trans Astronautica Corp.",
+      "kind": "UI/UX and front end · 2024 – 25",
       "desc": "I built production interfaces from Figma in React. I made mockups, personas and user flows. I checked UI consistency with Gestalt principles, and I ran A/B tests to choose between designs.",
-      "tags": ["React", "Figma", "UX research", "A/B testing"] },
-    { "id": "rag", "title": "Hybrid RAG benchmark", "kind": "Code for the GAST'26 paper",
+      "tags": [
+        "React",
+        "Figma",
+        "UX research",
+        "A/B testing"
+      ]
+    },
+    {
+      "id": "rag",
+      "title": "Hybrid RAG benchmark",
+      "kind": "Code for the GAST'26 paper",
       "desc": "A retrieval pipeline that mixes keyword and dense search, then reranks with a cross-encoder. A benchmark with adversarial data measures how reliable and accurate the answers stay.",
-      "tags": ["Python", "LangGraph", "FAISS", "BM25"] }
+      "tags": [
+        "Python",
+        "LangGraph",
+        "FAISS",
+        "BM25"
+      ]
+    }
   ],
-
   "papers": {
     "items": [
-      { "venue": "EICHA'27", "note": "new · paper 1",
-        "title": "Does Clinical Prompt-Injection Resistance Survive Quantization? A Paired Audit of MedGemma 4B" },
-      { "venue": "EICHA'27", "note": "new · paper 2",
-        "title": "Can Small ECG Agents Catch Wrong Tool Outputs? Reliability Signals and Their Limits" },
-      { "venue": "EICHA'27", "note": "new · paper 3",
-        "title": "Does Nonlinearity Pay? A Controlled Benchmark of Logistic Regression, Decision Trees, and XGBoost for Hospital Operational Prediction Under Equal Tuning Budgets" },
-      { "venue": "GAST'26", "note": "retrieval",
-        "title": "Hybrid Retrieval Augmented Generation with Cross-Encoder Reranking: A Reproducible Benchmarking Study" },
-      { "venue": "I2CEAI'26", "note": "computer vision",
-        "title": "Site-Specific Fine-Tuning of a Lightweight Detector for PPE Detection at a Phosphate Chemical Plant: A Controlled Evaluation" }
+      {
+        "venue": "EICHA'27",
+        "note": "new · paper 1",
+        "title": "Does Clinical Prompt-Injection Resistance Survive Quantization? A Paired Audit of MedGemma 4B"
+      },
+      {
+        "venue": "EICHA'27",
+        "note": "new · paper 2",
+        "title": "Can Small ECG Agents Catch Wrong Tool Outputs? Reliability Signals and Their Limits"
+      },
+      {
+        "venue": "EICHA'27",
+        "note": "new · paper 3",
+        "title": "Does Nonlinearity Pay? A Controlled Benchmark of Logistic Regression, Decision Trees, and XGBoost for Hospital Operational Prediction Under Equal Tuning Budgets"
+      },
+      {
+        "venue": "GAST'26",
+        "note": "retrieval",
+        "title": "Hybrid Retrieval Augmented Generation with Cross-Encoder Reranking: A Reproducible Benchmarking Study"
+      },
+      {
+        "venue": "I2CEAI'26",
+        "note": "computer vision",
+        "title": "Site-Specific Fine-Tuning of a Lightweight Detector for PPE Detection at a Phosphate Chemical Plant: A Controlled Evaluation"
+      }
     ]
   },
-
   "telemetry": {
     "languages_title": "Languages · by bytes",
-    "languages": [["Python", 73], ["TypeScript", 12], ["HTML", 5], ["JavaScript", 3], ["Java", 3], ["TeX", 3]],
+    "languages": [
+      [
+        "Python",
+        73
+      ],
+      [
+        "TypeScript",
+        12
+      ],
+      [
+        "HTML",
+        5
+      ],
+      [
+        "JavaScript",
+        3
+      ],
+      [
+        "Java",
+        3
+      ],
+      [
+        "TeX",
+        3
+      ]
+    ],
     "languages_note": "repos I own on GitHub · notebooks left out",
     "years_title": "GitHub contributions",
-    "years": [[2024, 115], [2025, 248], [2026, 370]],
+    "years": [
+      [
+        2024,
+        115
+      ],
+      [
+        2025,
+        248
+      ],
+      [
+        2026,
+        370
+      ]
+    ],
     "years_note": "2026 to date · client repos are not on GitHub",
     "totals_title": "Totals",
-    "totals": [["17", "public repositories"], ["733", "GitHub contributions"], ["5", "papers"], ["5", "clients and internships"]]
-  },
-
-  "route": {
-    "events": [
-      { "when": "JUL 2023", "title": "Started the DTS at ISGI", "sub": "digital development · full-stack option" },
-      { "when": "JAN 2024", "title": "Career start", "sub": "AutoDigital · remote · web development" },
-      { "when": "OCT 2024", "title": "Joined SiteTran", "sub": "UI QA on multilingual and RTL sites → engineering" },
-      { "when": "2024 – 25", "title": "Trans Astronautica", "sub": "React interfaces from Figma · personas · A/B tests" },
-      { "when": "FEB 2025", "title": "BCP internship", "sub": "credit-analysis dashboard · Marrakesh" },
-      { "when": "2025", "title": "Eshterakat", "sub": "SvelteKit pages from Figma · Arabic RTL and English" },
-      { "when": "2025", "title": "Meta Front-End certificate", "sub": "Meta · Coursera" },
-      { "when": "AUG 2025", "title": "DTS graduation", "sub": "ISGI · full-stack development" },
-      { "when": "SEP 2025", "title": "Joined EMSI", "sub": "engineering · IT and networks" },
-      { "when": "MAR 2026", "title": "Research career start", "sub": "hybrid retrieval benchmark · GAST'26" },
-      { "when": "JUL 2026", "title": "OCP internship", "sub": "computer vision and digitalisation · Safi" },
-      { "when": "NOW", "title": "Open to new roles", "sub": "cloud · AI · digital transformation" }
+    "totals": [
+      [
+        "17",
+        "public repositories"
+      ],
+      [
+        "733",
+        "GitHub contributions"
+      ],
+      [
+        "5",
+        "papers"
+      ],
+      [
+        "5",
+        "clients and internships"
+      ]
     ]
   },
-
+  "route": {
+    "events": [
+      {
+        "when": "JUL 2023",
+        "title": "Started the DTS at ISGI",
+        "sub": "digital development · full-stack option"
+      },
+      {
+        "when": "JAN 2024",
+        "title": "Career start",
+        "sub": "AutoDigital · remote · web development"
+      },
+      {
+        "when": "OCT 2024",
+        "title": "Joined SiteTran",
+        "sub": "UI QA on multilingual and RTL sites → engineering"
+      },
+      {
+        "when": "2024 – 25",
+        "title": "Trans Astronautica",
+        "sub": "React interfaces from Figma · personas · A/B tests"
+      },
+      {
+        "when": "FEB 2025",
+        "title": "BCP internship",
+        "sub": "credit-analysis dashboard · Marrakesh"
+      },
+      {
+        "when": "2025",
+        "title": "Eshterakat",
+        "sub": "SvelteKit pages from Figma · Arabic RTL and English"
+      },
+      {
+        "when": "2025",
+        "title": "Meta Front-End certificate",
+        "sub": "Meta · Coursera"
+      },
+      {
+        "when": "AUG 2025",
+        "title": "DTS graduation",
+        "sub": "ISGI · full-stack development"
+      },
+      {
+        "when": "SEP 2025",
+        "title": "Joined EMSI",
+        "sub": "engineering · IT and networks"
+      },
+      {
+        "when": "MAR 2026",
+        "title": "Research career start",
+        "sub": "hybrid retrieval benchmark · GAST'26"
+      },
+      {
+        "when": "JUL 2026",
+        "title": "OCP internship",
+        "sub": "computer vision and digitalisation · Safi"
+      },
+      {
+        "when": "NOW",
+        "title": "Open to new roles",
+        "sub": "cloud · AI · digital transformation"
+      }
+    ]
+  },
   "footer": {
     "status": "open to new roles",
     "note": "digital transformation · cloud-native development · AI integration"
+  },
+  "reviews": {
+    "items": [
+      {
+        "quote": "Yasser is a talented and motivated front-end developer who communicates well and regularly went above and beyond deliverable requirements while maintaining deadlines. He successfully created and coded a React responsive and scalable front-end design system. I look forward to continued work with Yasser and would highly recommend him to anyone else looking to level-up their UI/UX designs.",
+        "rating": 5.0,
+        "title": "UI/UX Consultant",
+        "when": "Feb 2025",
+        "source": "Upwork"
+      },
+      {
+        "quote": "Yasser has been an outstanding freelancer to work with. His professionalism, skill, and dedication to excellence have significantly contributed to the success of our projects. He communicates effectively, delivers on time, and often exceeds expectations with the quality of his work. Yasser's ability to understand project goals and provide innovative solutions is remarkable. One of the best freelancers, believe me. I highly recommend him for his exceptional service and look forward to our continued collaboration.",
+        "rating": 5.0,
+        "title": "Graphic tasks",
+        "when": "Feb 2024",
+        "source": "Upwork"
+      },
+      {
+        "quote": "Yasser is an amazing Svelte developer. He always give the best results. Recommended",
+        "rating": 5.0,
+        "title": "Experienced frontend, Svelte and UI",
+        "when": "Sep 2025",
+        "source": "Upwork"
+      },
+      {
+        "quote": "Yasser is brilliant, proactive, intuitive, hard working, and a team player. I'm so happy to have found him and look forward to working with him for a long long time!",
+        "rating": 5.0,
+        "title": "CSS for multilingual websites, Arabic and Hebrew",
+        "when": "Nov 2024",
+        "source": "Upwork"
+      }
+    ]
   }
 }

@@ -18,10 +18,13 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s03.svg"/><img src="assets/light/s03.svg" width="100%" alt="03 projects"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/projects.svg"/><img src="assets/light/projects.svg" width="100%" alt="Projects: SiteTran; OCP Group; Eshterakat; Banque Centrale Populaire; Trans Astronautica Corp.; Hybrid RAG benchmark"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s04.svg"/><img src="assets/light/s04.svg" width="100%" alt="04 papers"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s04.svg"/><img src="assets/light/s04.svg" width="100%" alt="04 reviews"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/reviews.svg"/><img src="assets/light/reviews.svg" width="100%" alt="Client reviews: UI/UX Consultant; Graphic tasks; Experienced frontend, Svelte and UI; CSS for multilingual websites, Arabic and Hebrew"/></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s05.svg"/><img src="assets/light/s05.svg" width="100%" alt="05 papers"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/papers.svg"/><img src="assets/light/papers.svg" width="100%" alt="Papers: Does Clinical Prompt-Injection Resistance Survive Quantization? A Paired Audit of MedGemma 4B; Can Small ECG Agents Catch Wrong Tool Outputs? Reliability Signals and Their Limits; Does Nonlinearity Pay? A Controlled Benchmark of Logistic Regression, Decision Trees, and XGBoost for Hospital Operational Prediction Under Equal Tuning Budgets; Hybrid Retrieval Augmented Generation with Cross-Encoder Reranking: A Reproducible Benchmarking Study; Site-Specific Fine-Tuning of a Lightweight Detector for PPE Detection at a Phosphate Chemical Plant: A Controlled Evaluation"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s05.svg"/><img src="assets/light/s05.svg" width="100%" alt="05 the route"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s06.svg"/><img src="assets/light/s06.svg" width="100%" alt="06 the route"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/route.svg"/><img src="assets/light/route.svg" width="100%" alt="Timeline: JUL 2023 Started the DTS at ISGI; JAN 2024 Career start; OCT 2024 Joined SiteTran; 2024 – 25 Trans Astronautica; FEB 2025 BCP internship; 2025 Eshterakat; 2025 Meta Front-End certificate; AUG 2025 DTS graduation; SEP 2025 Joined EMSI; MAR 2026 Research career start; JUL 2026 OCP internship; NOW Open to new roles"/></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/footer.svg"/><img src="assets/light/footer.svg" width="100%" alt="Status: open to new roles"/></picture>
