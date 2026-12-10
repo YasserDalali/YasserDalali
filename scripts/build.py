@@ -282,50 +282,95 @@ def whoami(t, A, P):
 def stack_map(t, A, P):
     """The stack as a branch diagram: one hub, the categories as branches, the tools as leaves.
 
-    Shape follows the reference he sent: a centre box, a hairline to each category pill, and
-    a box per technology hanging off its category. Slots are fixed so nothing can collide;
-    monochrome and page type throughout, no accent.
+    Same vocabulary as the reference he sent: a hub box, a category pill, one box per
+    technology, hairlines only, monochrome. Each branch runs hub to pill to a short spine,
+    and its leaves flow in rows off that spine, so the full list fits at 830 with no
+    category stacking into a tower.
     """
-    G = P["graph"]
-    heads = [n for n in G["nodes"] if n["weight"] == 3]
-    leaves = {h["group"]: [n["label"] for n in G["nodes"]
-                           if n["group"] == h["group"] and n["weight"] < 3] for h in heads}
-    HUB = (W / 2, 312)
-    HUB_W, HUB_H = 176, 58
-    BOX_H, ROW, PILL_H = 28, 36, 24
-    # group -> (pill x, pill y, leaf column x, first leaf y). Laid out by hand, checked for overlap.
-    SLOT = {"lang": (500, 202, 500, 56), "front": (700, 156, 818, 100),
-            "back": (700, 300, 836, 258), "cloud": (680, 440, 822, 390),
-            "ai": (300, 440, 178, 390), "integ": (296, 300, 162, 300),
-            "craft": (300, 156, 162, 150)}
-    o = svg_open(t, A, 540, "Stack: " + "; ".join(f"{h['label']}: {', '.join(leaves[h['group']])}"
-                                                 for h in heads))
-    drawn = []
-    for h in heads:
-        names = leaves[h["group"]]
-        px, py, bx, by = SLOT[h["group"]]
-        label = h["label"].upper()
-        pw = tw(label, 10, ls=1.2) + 26
-        drawn.append((h, px, py, pw, [(nm, bx, by + j * ROW) for j, nm in enumerate(names)]))
-    for h, px, py, pw, boxes in drawn:  # branches under the boxes
-        o.append(f'<line x1="{HUB[0]:.1f}" y1="{HUB[1]:.1f}" x2="{px:.1f}" y2="{py:.1f}" '
-                 f'stroke="{t["faint"]}" stroke-width="1" opacity="0.65"/>')
-        for nm, x, y in boxes:
-            o.append(f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{x:.1f}" y2="{y:.1f}" '
-                     f'stroke="{t["faint"]}" stroke-width="1" opacity="0.65"/>')
-    for h, px, py, pw, boxes in drawn:
-        o.append(f'<rect x="{px - pw / 2:.1f}" y="{py - PILL_H / 2:.1f}" width="{pw:.1f}" '
-                 f'height="{PILL_H}" rx="{PILL_H / 2}" fill="{t["bg"]}" stroke="{t["rule"]}"/>')
-        o.append(T(px, py + 3.6, h["label"].upper(), 10, "ink", anchor="middle", ls=1.2))
-        for nm, x, y in boxes:
-            w = min(148, max(88, tw(nm, 12.5, mono=False) + 24))
-            o.append(f'<rect x="{x - w / 2:.1f}" y="{y - BOX_H / 2:.1f}" width="{w:.1f}" height="{BOX_H}" '
-                     f'rx="4" fill="{t["bg"]}" stroke="{t["rule"]}"/>')
-            o.append(T(x, y + 4.4, nm, 12.5, "ink", font="s", anchor="middle"))
-    o.append(f'<rect x="{HUB[0] - HUB_W / 2:.1f}" y="{HUB[1] - HUB_H / 2:.1f}" width="{HUB_W}" '
-             f'height="{HUB_H}" rx="7" fill="{t["ink"]}"/>')
-    o.append(T(HUB[0], HUB[1] - 1, "YASSER.SYS", 12.5, "bgc", weight="700", anchor="middle", ls=1.8))
-    o.append(T(HUB[0], HUB[1] + 16, "the stack I build with", 8.8, "bgc", anchor="middle", ls=0.7))
+    cats = P["map"]["categories"]
+    BOX_H, ROW, GAP, BLOCK_GAP = 26, 32, 8, 34
+    PILL_W, PILL_H, SPINE, HUB_W, HUB_H = 116, 24, 8, 150, 54
+    COLW = 241
+    OUT_L, OUT_R = PAD + 6, W - PAD - 6
+    IN_L, IN_R = OUT_L + COLW, OUT_R - COLW          # inner edge of each leaf column
+    PILL_R = (IN_R - SPINE - 1 - PILL_W, IN_R - SPINE - 1)      # right pill span
+    PILL_L = (IN_L + SPINE + 1, IN_L + SPINE + 1 + PILL_W)      # left pill span
+    left, right = cats[4:], cats[:4]
+
+    def flow(items):
+        rows, cur, curw = [], [], 0.0
+        for it in items:
+            w = max(34, tw(it, 11.5, mono=False) + 16)
+            if cur and curw + GAP + w > COLW:
+                rows.append(cur); cur, curw = [], 0.0
+            curw += (GAP if cur else 0) + w
+            cur.append((it, w))
+        if cur:
+            rows.append(cur)
+        return rows
+
+    def block(cat):
+        rows = flow(cat["items"])
+        return rows, len(rows) * ROW - (ROW - BOX_H)
+
+    laid = {"right": [(c, *block(c)) for c in right], "left": [(c, *block(c)) for c in left]}
+    tot = {s: sum(b[2] for b in v) + BLOCK_GAP * (len(v) - 1) for s, v in laid.items()}
+    H = int(max(tot.values()) + 56)
+    hy = H / 2
+    boxes, pills = [], []
+    for side, v in laid.items():
+        y = hy - tot[side] / 2
+        for cat, rows, bh in v:
+            py = y + bh / 2
+            pills.append((side, py, cat["name"]))
+            ry = y
+            for row in rows:
+                if side == "right":
+                    cx = IN_R
+                    for it, w in row:
+                        boxes.append(("right", cx, ry, w, it, py))
+                        cx += w + GAP
+                else:
+                    cx = OUT_L
+                    for it, w in row:
+                        boxes.append(("left", cx, ry, w, it, py))
+                        cx += w + GAP
+                ry += ROW
+            y += bh + BLOCK_GAP
+    spine_x = {"right": IN_R - SPINE / 2, "left": IN_L + SPINE / 2}
+    o = svg_open(t, A, H, "Stack: " + "; ".join(f"{c['name']}: {', '.join(c['items'])}" for c in cats))
+    # hub to pill
+    for side, py, name in pills:
+        hx = 500 + (HUB_W / 2 if side == "right" else -HUB_W / 2)
+        px = PILL_R[0] if side == "right" else PILL_L[1]
+        o.append(f'<line x1="{hx:.1f}" y1="{hy:.1f}" x2="{px:.1f}" y2="{py:.1f}" '
+                 f'stroke="{t["faint"]}" stroke-width="1" opacity="0.7"/>')
+    # pill to spine, then spine to every leaf
+    for side, py, name in pills:
+        sx = spine_x[side]
+        inner = PILL_R[1] if side == "right" else PILL_L[0]
+        o.append(f'<line x1="{inner:.1f}" y1="{py:.1f}" x2="{sx:.1f}" y2="{py:.1f}" '
+                 f'stroke="{t["faint"]}" stroke-width="1" opacity="0.7"/>')
+    for side, x0, y0, w, text, py in boxes:
+        sx = spine_x[side]
+        cy = y0 + BOX_H / 2
+        o.append(f'<line x1="{sx:.1f}" y1="{py:.1f}" x2="{sx:.1f}" y2="{cy:.1f}" '
+                 f'stroke="{t["faint"]}" stroke-width="1" opacity="0.45"/>')
+        o.append(f'<line x1="{sx:.1f}" y1="{cy:.1f}" x2="{x0 if side == "right" else x0 + w:.1f}" y2="{cy:.1f}" '
+                 f'stroke="{t["faint"]}" stroke-width="1" opacity="0.45"/>')
+    for side, py, name in pills:
+        x = PILL_R[0] if side == "right" else PILL_L[0]
+        o.append(f'<rect x="{x:.1f}" y="{py - PILL_H / 2:.1f}" width="{PILL_W}" height="{PILL_H}" '
+                 f'rx="{PILL_H / 2}" fill="{t["bg"]}" stroke="{t["rule"]}"/>')
+        o.append(T(x + PILL_W / 2, py + 3.6, name.upper(), 10, "ink", anchor="middle", ls=1.2))
+    for side, x0, y0, w, text, py in boxes:
+        o.append(f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{w:.1f}" height="{BOX_H}" rx="4" '
+                 f'fill="{t["bg"]}" stroke="{t["rule"]}"/>')
+        o.append(T(x0 + w / 2, y0 + BOX_H / 2 + 4.2, text, 11.5, "ink", font="s", anchor="middle"))
+    o.append(f'<rect x="{500 - HUB_W / 2}" y="{hy - HUB_H / 2}" width="{HUB_W}" height="{HUB_H}" '
+             f'rx="7" fill="{t["ink"]}"/>')
+    o.append(T(500, hy - 1, "YASSER.SYS", 12, "bgc", weight="700", anchor="middle", ls=1.8))
+    o.append(T(500, hy + 15, "the stack I build with", 8.4, "bgc", anchor="middle", ls=0.7))
     o.append("</svg>")
     return "\n".join(o)
 
@@ -560,10 +605,8 @@ def main():
         THEMES[name] = {**THEMES[name], **over}
     load_fonts()
     S = [("whoami", "whoami", "whoami", "About: " + " ".join(P["whoami"]["paragraphs"])[:400], "svg"),
-         ("map4", "stack", "stack", "Stack: " + "; ".join(
-             f"{n['label']}: " + ", ".join(m["label"] for m in P["graph"]["nodes"]
-                                           if m["group"] == n["group"] and m["weight"] < 3)
-             for n in P["graph"]["nodes"] if n["weight"] == 3), "png"),
+         ("map5", "stack", "stack", "Stack: " + "; ".join(
+             f"{c['name']}: " + ", ".join(c["items"]) for c in P["map"]["categories"]), "png"),
          ("projects", "projects", "projects", "Projects: " + "; ".join(w["title"] for w in P["work"]), "svg")]
     if P.get("reviews"):
         S.append(("reviews2", "reviews", "reviews",
@@ -571,7 +614,7 @@ def main():
     if P.get("papers"):
         S.append(("papers", "papers", "papers", "Papers: " + "; ".join(r["title"] for r in P["papers"]["items"]), "svg"))
     S += [("route", "the route", "route", "Timeline: " + "; ".join(f"{e['when']} {e['title']}" for e in P["route"]["events"]), "svg")]
-    build = {"whoami": whoami, "map4": stack_map, "projects": projects, "reviews2": reviews, "papers": papers,
+    build = {"whoami": whoami, "map5": stack_map, "projects": projects, "reviews2": reviews, "papers": papers,
              "route": route}
     for theme, t in THEMES.items():
         A = P["accent"][theme]
