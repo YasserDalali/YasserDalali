@@ -176,6 +176,16 @@ def rule(t, x1, y, x2):
     return f'<line x1="{x1:.1f}" y1="{y:.1f}" x2="{x2:.1f}" y2="{y:.1f}" stroke="{t["rule"]}"/>'
 
 
+def star(cx, cy, r):
+    """A five-point star, point up, as a filled polygon."""
+    pts = []
+    for i in range(10):
+        a = math.radians(-90 + i * 36)
+        rr = r if i % 2 == 0 else r * 0.45
+        pts.append(f"{cx + rr * math.cos(a):.2f},{cy + rr * math.sin(a):.2f}")
+    return " ".join(pts)
+
+
 # ---------------------------------------------------------------- sheets
 def section(t, A, P, num, title, path):
     """Section title: big number, spaced caps, a rule, and a path on the right."""
@@ -354,9 +364,9 @@ def reviews(t, A, P):
     """Client reviews as an animated carousel: cards slide on a CSS loop, one at a time."""
     R = P["reviews"]["items"]
     n = len(R)
-    CW, GAP, CH = 848, 24, 250
+    CW, GAP, CH = 848, 24, 248
     step = CW + GAP
-    h = 34 + CH + 12
+    h = 34 + CH + 18
     period = 4.0 * n
     holds = []
     for i in range(n):
@@ -384,7 +394,7 @@ def reviews(t, A, P):
     bw = 16
     xb = W - PAD - tw(lab, 10.5, ls=1.5) - 16
     for i in range(n):
-        x = xb - (i + 1) * (bw + 5)
+        x = xb - (n - i) * (bw + 5)
         o.append(f'<rect x="{x:.1f}" y="10" width="{bw}" height="2" rx="1" fill="{t["rule"]}"/>')
         o.append(f'<rect class="c{i}" x="{x:.1f}" y="10" width="{bw}" height="2" rx="1" fill="{A}"/>')
         o.append(f'<g class="c{i}">' + T(W - PAD, 16, f"{i+1:02d} / {n:02d}", 10.5, "faint", anchor="end", ls=1.5) + "</g>")
@@ -394,25 +404,26 @@ def reviews(t, A, P):
         x, y = PAD + i * step, 30
         o.append(f'<rect x="{x}" y="{y}" width="{CW}" height="{CH}" rx="12" fill="{t["bg"]}" stroke="{t["rule"]}"/>')
         for k in range(5):
-            o.append(f'<circle cx="{x+30+k*13}" cy="{y+30}" r="3" fill="{A}"/>')
-        o.append(T(x + CW - 28, y + 34, f"{r['rating']:.1f}", 11, "faint", anchor="end"))
-        ty = y + 84
+            o.append(f'<polygon points="{star(x + 36 + k * 21, y + 30, 7.5)}" fill="{A}"/>')
+        o.append(T(x + CW - 28, y + 35, f"{r['rating']:.1f}", 13, "faint", anchor="end"))
+        ty = y + 78
         if r.get("pull"):
-            for j, ln in enumerate(wrap(r["pull"], 23, CW - 56, mono=False, bold=True)[:2]):
-                o.append(T(x + 28, ty + j * 30, ln, 23, "ink", font="s", weight="700"))
-            ty += 30 * len(wrap(r["pull"], 23, CW - 56, mono=False, bold=True)[:2]) + 14
-        lines = wrap('"' + r["quote"] + '"', 11.5, CW - 56, mono=False)
+            plines = wrap(r["pull"], 26, CW - 56, mono=False, bold=True)[:2]
+            for j, ln in enumerate(plines):
+                o.append(T(x + 28, ty + j * 33, ln, 26, "ink", font="s", weight="700"))
+        ty = y + 152
+        lines = wrap('"' + r["quote"] + '"', 15, CW - 56, mono=False)
         if len(lines) > 3:
             lines = lines[:3]
             lines[-1] = lines[-1].rstrip('"') + '…"'
         for j, ln in enumerate(lines):
-            o.append(T(x + 28, ty + j * 16, ln, 11.5, "soft", font="s"))
-        o.append(rule(t, x + 28, y + CH - 46, x + CW - 28))
-        o.append(T(x + 28, y + CH - 24, fit(r["title"], 11, CW - 260, where="review title"), 11, "ink"))
-        o.append(T(x + CW - 28, y + CH - 24, f"{r['source']} · {r['when']}", 10.5, "faint", anchor="end", ls=1))
+            o.append(T(x + 28, ty + j * 20, ln, 15, "soft", font="s"))
+        o.append(rule(t, x + 28, y + CH - 42, x + CW - 28))
+        o.append(T(x + 28, y + CH - 20, fit(r["title"], 12.5, CW - 260, mono=False, where="review title"), 12.5, "ink"))
+        o.append(T(x + CW - 28, y + CH - 20, f"{r['source']} · {r['when']}", 12, "faint", anchor="end", ls=1))
     o.append("</g>")
-    o.append(f'<rect x="{PAD}" y="{h-7}" width="{W-2*PAD}" height="2.5" rx="1.25" fill="{t["rule"]}"/>')
-    o.append(f'<rect class="prog" x="{PAD}" y="{h-7}" width="{W-2*PAD}" height="2.5" rx="1.25" fill="{A}"/>')
+    o.append(f'<rect x="{PAD}" y="{h-13}" width="{W-2*PAD}" height="7" rx="3.5" fill="{t["rule"]}"/>')
+    o.append(f'<rect class="prog" x="{PAD}" y="{h-13}" width="{W-2*PAD}" height="7" rx="3.5" fill="{A}"/>')
     o.append("</svg>")
     return "\n".join(o)
 
