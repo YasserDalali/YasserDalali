@@ -422,5 +422,253 @@
         "pull": "Yasser is brilliant, proactive, intuitive, hard working, and a team player."
       }
     ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "lang",
+        "label": "Languages",
+        "group": "lang",
+        "weight": 3
+      },
+      {
+        "id": "front",
+        "label": "Front end",
+        "group": "front",
+        "weight": 3
+      },
+      {
+        "id": "back",
+        "label": "Back end",
+        "group": "back",
+        "weight": 3
+      },
+      {
+        "id": "cloud",
+        "label": "Cloud · data",
+        "group": "cloud",
+        "weight": 3
+      },
+      {
+        "id": "ai",
+        "label": "AI",
+        "group": "ai",
+        "weight": 3
+      },
+      {
+        "id": "integ",
+        "label": "Integration",
+        "group": "integ",
+        "weight": 3
+      },
+      {
+        "id": "craft",
+        "label": "Craft",
+        "group": "craft",
+        "weight": 3
+      },
+      {
+        "id": "TypeScript",
+        "label": "TypeScript",
+        "group": "lang",
+        "weight": 2
+      },
+      {
+        "id": "Python",
+        "label": "Python",
+        "group": "lang",
+        "weight": 1
+      },
+      {
+        "id": "Java",
+        "label": "Java",
+        "group": "lang",
+        "weight": 1
+      },
+      {
+        "id": "JavaScript",
+        "label": "JavaScript",
+        "group": "lang",
+        "weight": 2
+      },
+      {
+        "id": "React",
+        "label": "React",
+        "group": "front",
+        "weight": 1
+      },
+      {
+        "id": "SvelteKit",
+        "label": "SvelteKit",
+        "group": "front",
+        "weight": 1
+      },
+      {
+        "id": "Node.js",
+        "label": "Node.js",
+        "group": "back",
+        "weight": 1
+      },
+      {
+        "id": "Spring Boot",
+        "label": "Spring",
+        "group": "back",
+        "weight": 2
+      },
+      {
+        "id": "FastAPI",
+        "label": "FastAPI",
+        "group": "back",
+        "weight": 1
+      },
+      {
+        "id": "Cloudflare Workers",
+        "label": "CF Workers",
+        "group": "cloud",
+        "weight": 2
+      },
+      {
+        "id": "Docker",
+        "label": "Docker",
+        "group": "cloud",
+        "weight": 1
+      },
+      {
+        "id": "PostgreSQL",
+        "label": "PostgreSQL",
+        "group": "cloud",
+        "weight": 2
+      },
+      {
+        "id": "MongoDB",
+        "label": "MongoDB",
+        "group": "cloud",
+        "weight": 1
+      },
+      {
+        "id": "RAG",
+        "label": "RAG",
+        "group": "ai",
+        "weight": 1
+      },
+      {
+        "id": "computer vision",
+        "label": "vision",
+        "group": "ai",
+        "weight": 2
+      },
+      {
+        "id": "fine-tuning",
+        "label": "fine-tune",
+        "group": "ai",
+        "weight": 2
+      },
+      {
+        "id": "SAP OData",
+        "label": "SAP OData",
+        "group": "integ",
+        "weight": 1
+      },
+      {
+        "id": "Playwright",
+        "label": "Playwright",
+        "group": "craft",
+        "weight": 2
+      }
+    ],
+    "edges": [
+      [
+        "TypeScript",
+        "lang"
+      ],
+      [
+        "Python",
+        "lang"
+      ],
+      [
+        "Java",
+        "lang"
+      ],
+      [
+        "JavaScript",
+        "lang"
+      ],
+      [
+        "React",
+        "front"
+      ],
+      [
+        "SvelteKit",
+        "front"
+      ],
+      [
+        "Node.js",
+        "back"
+      ],
+      [
+        "Spring Boot",
+        "back"
+      ],
+      [
+        "FastAPI",
+        "back"
+      ],
+      [
+        "Cloudflare Workers",
+        "cloud"
+      ],
+      [
+        "Docker",
+        "cloud"
+      ],
+      [
+        "PostgreSQL",
+        "cloud"
+      ],
+      [
+        "MongoDB",
+        "cloud"
+      ],
+      [
+        "RAG",
+        "ai"
+      ],
+      [
+        "computer vision",
+        "ai"
+      ],
+      [
+        "fine-tuning",
+        "ai"
+      ],
+      [
+        "SAP OData",
+        "integ"
+      ],
+      [
+        "Playwright",
+        "craft"
+      ],
+      [
+        "TypeScript",
+        "back"
+      ],
+      [
+        "PostgreSQL",
+        "back"
+      ],
+      [
+        "Docker",
+        "back"
+      ],
+      [
+        "Python",
+        "ai"
+      ],
+      [
+        "JavaScript",
+        "front"
+      ]
+    ]
   }
 }
