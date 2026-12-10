@@ -422,31 +422,63 @@ def projects(t, A, P):
 
 
 def reviews(t, A, P):
-    """Client reviews as a carousel: one full card, the next peeking at the edge."""
+    """Client reviews as an animated carousel: cards slide on a CSS loop, one at a time."""
     R = P["reviews"]["items"]
     n = len(R)
-    CW, GAP, CH = 848, 24, 208
+    CW, GAP, CH = 848, 24, 250
+    step = CW + GAP
     h = 34 + CH
-    o = svg_open(t, A, h, "Client reviews: " + "; ".join(r["title"] for r in R))
-    o.append(T(W - PAD, 16, f"01 / {n:02d}", 10.5, "faint", anchor="end", ls=1.5))
-    bw, xb = 16, W - PAD - tw(f"01 / {n:02d}", 10.5, ls=1.5) - 16
+    period = 4.0 * n
+    holds = []
     for i in range(n):
-        o.append(f'<rect x="{xb-(i+1)*(bw+5):.1f}" y="10" width="{bw}" height="2" rx="1" fill="{A if i == 0 else t["rule"]}"/>')
-    for i, r in enumerate(R[:2]):
-        x, y = PAD + i * (CW + GAP), 30
+        a, b = 100.0 * i / n, 100.0 * (i + 1) / n
+        holds.append((a, b))
+    kf = []
+    for i, (a, b) in enumerate(holds):
+        kf.append(f"{a:.2f}%,{b-4:.2f}%{{transform:translate({-i*step}px,0)}}")
+    kf.append("100%{transform:translate(0,0)}")
+    css_anim = (".track{animation:slide %.2fs cubic-bezier(.4,0,.2,1) infinite}"
+                "@keyframes slide{%s}" % (period, "".join(kf)))
+    for i, (a, b) in enumerate(holds):
+        on = f"{a:.2f}%,{b-0.5:.2f}%{{opacity:1}}"
+        off = (f"{b-0.4:.2f}%,{(a-0.5) % 100:.2f}%{{opacity:0}}" if i else
+               f"{b-0.4:.2f}%,99.99%{{opacity:0}}")
+        css_anim += (".c%d{animation:cf%d %.2fs steps(1,end) infinite}"
+                     "@keyframes cf%d{0%%,100%%{opacity:%d}%s%s}"
+                     % (i, i, period, i, 1 if i == 0 else 0, on, off))
+    o = svg_open(t, A, h, "Client reviews: " + "; ".join(r["title"] for r in R), css_anim)
+    # counter: ticks + label per card, cross-faded
+    lab = f"01 / {n:02d}"
+    bw = 16
+    xb = W - PAD - tw(lab, 10.5, ls=1.5) - 16
+    for i in range(n):
+        x = xb - (i + 1) * (bw + 5)
+        o.append(f'<rect x="{x:.1f}" y="10" width="{bw}" height="2" rx="1" fill="{t["rule"]}"/>')
+        o.append(f'<rect class="c{i}" x="{x:.1f}" y="10" width="{bw}" height="2" rx="1" fill="{A}"/>')
+        o.append(f'<g class="c{i}">' + T(W - PAD, 16, f"{i+1:02d} / {n:02d}", 10.5, "faint", anchor="end", ls=1.5) + "</g>")
+    # cards, all of them, inside the sliding track
+    o.append('<g class="track">')
+    for i, r in enumerate(R):
+        x, y = PAD + i * step, 30
         o.append(f'<rect x="{x}" y="{y}" width="{CW}" height="{CH}" rx="12" fill="{t["bg"]}" stroke="{t["rule"]}"/>')
         for k in range(5):
             o.append(f'<circle cx="{x+30+k*13}" cy="{y+30}" r="3" fill="{A}"/>')
         o.append(T(x + CW - 28, y + 34, f"{r['rating']:.1f}", 11, "faint", anchor="end"))
-        lines = wrap('"' + r["quote"] + '"', 13, CW - 56, mono=False)
-        if len(lines) > 5:
-            lines = lines[:5]
+        ty = y + 84
+        if r.get("pull"):
+            for j, ln in enumerate(wrap(r["pull"], 23, CW - 56, mono=False, bold=True)[:2]):
+                o.append(T(x + 28, ty + j * 30, ln, 23, "ink", font="s", weight="700"))
+            ty += 30 * len(wrap(r["pull"], 23, CW - 56, mono=False, bold=True)[:2]) + 14
+        lines = wrap('"' + r["quote"] + '"', 11.5, CW - 56, mono=False)
+        if len(lines) > 3:
+            lines = lines[:3]
             lines[-1] = lines[-1].rstrip('"') + '…"'
         for j, ln in enumerate(lines):
-            o.append(T(x + 28, y + 62 + j * 19, ln, 13, "soft", font="s", delay=0.06 * i))
-        o.append(rule(t, x + 28, y + CH - 44, x + CW - 28))
-        o.append(T(x + 28, y + CH - 22, fit(r["title"], 11, CW - 260, where="review title"), 11, "ink"))
-        o.append(T(x + CW - 28, y + CH - 22, f"{r['source']} · {r['when']}", 10.5, "faint", anchor="end", ls=1))
+            o.append(T(x + 28, ty + j * 16, ln, 11.5, "soft", font="s"))
+        o.append(rule(t, x + 28, y + CH - 46, x + CW - 28))
+        o.append(T(x + 28, y + CH - 24, fit(r["title"], 11, CW - 260, where="review title"), 11, "ink"))
+        o.append(T(x + CW - 28, y + CH - 24, f"{r['source']} · {r['when']}", 10.5, "faint", anchor="end", ls=1))
+    o.append("</g>")
     o.append("</svg>")
     return "\n".join(o)
 
