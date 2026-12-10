@@ -155,7 +155,7 @@ def T(x, y, s, size=14, cls="ink", font="m", weight=None, anchor=None, ls=None, 
 def css(t, A, extra=""):
     return f"""<style>/*FONTS*/
 .m{{font-family:"YD Mono",{MONO}}} .s{{font-family:"YD Sans",{SANS}}} .d{{font-family:"YD Display",{SANS}}}
-.ink{{fill:{t['ink']}}} .inv{{fill:#ffffff}} .soft{{fill:{t['soft']}}} .faint{{fill:{t['faint']}}} .acc{{fill:{A}}}
+.ink{{fill:{t['ink']}}} .inv{{fill:#ffffff}} .bgc{{fill:{t['bg']}}} .soft{{fill:{t['soft']}}} .faint{{fill:{t['faint']}}} .acc{{fill:{A}}}
 .up{{animation:up .6s cubic-bezier(.2,.7,.2,1) both}}
 @keyframes up{{from{{opacity:0;transform:translateY(6px)}}to{{opacity:1;transform:translateY(0)}}}}
 .pulse{{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}}
@@ -280,62 +280,114 @@ def whoami(t, A, P):
 
 
 def stack_map(t, A, P):
-    """The stack as a monochrome grid: one cell per category, page type, hairline rules.
+    """The stack as a network graph, monochrome: category hubs, their tools, and the edges.
 
-    Category colour came out of the earlier graph version and read as noise, so the
-    grouping is carried by the labels, the column rules and the alignment instead.
-    Items are placed one by one so the dot separators keep a real gap.
+    Colour came out of the first graph version and read as noise, so weight is carried by
+    node size, fill and type instead: hubs are filled discs with a caps label inside,
+    heavier tools are filled, lighter ones are rings, and every edge is a hairline.
+    The drawing is measured after layout and shifted so nothing is clipped.
     """
+    import math
     G = P["graph"]
     heads = [n for n in G["nodes"] if n["weight"] == 3]
-    items = {h["group"]: [m["label"] for m in G["nodes"]
-                          if m["group"] == h["group"] and m["weight"] < 3] for h in heads}
-    cols, gap, size, lead = 4, 26, 13.5, 20
-    cw = (W - 2 * PAD - gap * (cols - 1)) / cols
-    note = ("Shared across groups: TypeScript, PostgreSQL and Docker also sit on back end; "
-            "Python also on AI; JavaScript also on front end.")
-    note_lines = wrap(note, 10.5, W - 2 * PAD, mono=True)
-
-    def flow(x, y, its):
-        """Place items left to right with a dot between, wrapping inside the cell."""
-        out, cx, cy, first = [], x, y, True
-        for it in its:
-            w = tw(it, size, mono=False)
-            if not first and cx + 16 + w > x + cw:
-                cy += lead
-                cx, first = x, True
-            if not first:
-                out.append(T(cx + 5, cy, "·", size, "faint"))
-                cx += 16
-            out.append(T(cx, cy, it, size, "soft", font="s"))
-            cx += w
-            first = False
-        return out, int(round((cy - y) / lead)) + 1
-
-    laid = []
-    for i in range(0, len(heads), cols):
-        row = []
-        for h in heads[i:i + cols]:
-            body, nl = flow(0, 0, items[h["group"]])
-            row.append((h["label"], items[h["group"]], nl))
-        laid.append(row)
-    heights = [26 + max(c[2] for c in row) * lead + 16 for row in laid]
-    h = 12 + sum(heights) + 30 + len(note_lines) * 15 + 8
-    o = svg_open(t, A, h, "Stack: " + "; ".join(f"{c[0]}: {', '.join(c[1])}" for r in laid for c in r))
-    y = 12
-    for ri, row in enumerate(laid):
-        for ci, (name, its, _) in enumerate(row):
-            x = PAD + ci * (cw + gap)
-            o.append(T(x, y + 12, name.upper(), 10.5, "faint", ls=1.5))
-            body, _ = flow(x, y + 36, its)
-            o.extend(body)
-        y += heights[ri]
-    bottom = y - 20
-    for ci in range(1, cols):
-        x = PAD + ci * (cw + gap) - gap / 2
-        o.append(f'<line x1="{x:.1f}" y1="14" x2="{x:.1f}" y2="{bottom:.1f}" stroke="{t["rule"]}"/>')
-    for j, ln in enumerate(note_lines):
-        o.append(T(PAD, y + 20 + j * 15, ln, 10.5, "faint"))
+    tools = [n for n in G["nodes"] if n["weight"] < 3]
+    edges = [tuple(e) for e in G["edges"]]
+    cx, cy, RX, RY, OUT = W / 2, 0.0, 168, 122, 112
+    pos, ang = {}, {}
+    for i, h in enumerate(heads):
+        a = math.radians(-90 + i * 360 / len(heads))
+        pos[h["id"]] = (cx + RX * math.cos(a), cy + RY * math.sin(a))
+        ang[h["id"]] = a
+    for h in heads:
+        mine = [n for n in tools if n["group"] == h["group"]]
+        base = ang[h["id"]]
+        k = len(mine)
+        spread = math.radians(0 if k == 1 else min(76, 25 * (k - 1)))
+        for j, n in enumerate(mine):
+            a = base + (0 if k == 1 else -spread / 2 + spread * j / (k - 1))
+            pos[n["id"]] = (pos[h["id"]][0] + OUT * math.cos(a), pos[h["id"]][1] + OUT * math.sin(a))
+    ids = [n["id"] for n in tools]
+    for _ in range(300):  # separate tool nodes, keep them off the hubs
+        moved = False
+        for i in range(len(ids)):
+            for j in range(i + 1, len(ids)):
+                a, b = ids[i], ids[j]
+                (x1, y1), (x2, y2) = pos[a], pos[b]
+                dx, dy = x2 - x1, y2 - y1
+                d = math.hypot(dx, dy) or 0.01
+                if d < 64:
+                    push = (64 - d) / 2
+                    pos[a] = (x1 - dx / d * push, y1 - dy / d * push)
+                    pos[b] = (x2 + dx / d * push, y2 + dy / d * push)
+                    moved = True
+            a = ids[i]
+            for h in heads:
+                x1, y1 = pos[a]; x2, y2 = pos[h["id"]]
+                dx, dy = x1 - x2, y1 - y2
+                d = math.hypot(dx, dy) or 0.01
+                if d < 68:
+                    pos[a] = (x2 + dx / d * 68, y2 + dy / d * 68)
+                    moved = True
+        if not moved:
+            break
+    # label placement per tool, as an offset from its node
+    lab = {}
+    for n in tools:
+        x, y = pos[n["id"]]
+        hx, hy = pos[n["group"]]
+        dx, dy = x - hx, y - hy
+        d = math.hypot(dx, dy) or 1
+        ux, uy = dx / d, dy / d
+        w = tw(n["label"], 12.5, mono=False)
+        if abs(ux) < 0.4:  # straight out from the hub: label above or below the node
+            if uy < 0:
+                lab[n["id"]] = (0, -17, "middle", w)
+            else:
+                lab[n["id"]] = (0, 19, "middle", w)
+        elif ux > 0:
+            lab[n["id"]] = (16, 4, None, w)
+        else:
+            lab[n["id"]] = (-16, 4, "end", w)
+    # bounding box over nodes and labels, then one shift so the drawing sits on the sheet
+    xs, ys = [], []
+    for n in heads:
+        x, y = pos[n["id"]]
+        xs += [x - 33, x + 33]; ys += [y - 33, y + 33]
+    for n in tools:
+        x, y = pos[n["id"]]
+        r = 10 if n["weight"] == 2 else 7.5
+        dx, dy, anchor, w = lab[n["id"]]
+        lx = x + dx
+        x0 = lx - w if anchor == "end" else (lx - w / 2 if anchor == "middle" else lx)
+        xs += [x - r, x + r, x0, x0 + w]
+        ys += [y - r, y + r, y + dy - 9, y + dy + 4]
+    sx = PAD + 4 - min(xs)
+    sy = 14 - min(ys)
+    H = int(max(ys) + sy + 18)
+    for k in pos:
+        pos[k] = (pos[k][0] + sx, pos[k][1] + sy)
+    o = svg_open(t, A, H, "Stack network: " + "; ".join(
+        f"{h['label']}: " + ", ".join(n["label"] for n in tools if n["group"] == h["group"]) for h in heads))
+    for u, v in edges:
+        (x1, y1), (x2, y2) = pos[u], pos[v]
+        o.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
+                 f'stroke="{t["faint"]}" stroke-width="0.9" opacity="0.5"/>')
+    for h in heads:
+        x, y = pos[h["id"]]
+        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="33" fill="{t["ink"]}"/>')
+        o.append(T(x, y + 2.7, h["label"].replace(" · ", " ").upper(), 7.2, "bgc",
+                   anchor="middle", ls=0.3))
+    for n in tools:
+        x, y = pos[n["id"]]
+        heavy = n["weight"] == 2
+        r = 10 if heavy else 7.5
+        if heavy:
+            o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{t["ink"]}"/>')
+        else:
+            o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{t["bg"]}" '
+                     f'stroke="{t["ink"]}" stroke-width="1.2"/>')
+        dx, dy, anchor, _ = lab[n["id"]]
+        o.append(T(x + dx, y + dy, n["label"], 12.5, "soft", font="s", anchor=anchor))
     o.append("</svg>")
     return "\n".join(o)
 
@@ -570,7 +622,7 @@ def main():
         THEMES[name] = {**THEMES[name], **over}
     load_fonts()
     S = [("whoami", "whoami", "whoami", "About: " + " ".join(P["whoami"]["paragraphs"])[:400], "svg"),
-         ("map2", "stack", "stack", "Stack: " + "; ".join(
+         ("map3", "stack", "stack", "Stack: " + "; ".join(
              f"{n['label']}: " + ", ".join(m["label"] for m in P["graph"]["nodes"]
                                            if m["group"] == n["group"] and m["weight"] < 3)
              for n in P["graph"]["nodes"] if n["weight"] == 3), "png"),
@@ -581,7 +633,7 @@ def main():
     if P.get("papers"):
         S.append(("papers", "papers", "papers", "Papers: " + "; ".join(r["title"] for r in P["papers"]["items"]), "svg"))
     S += [("route", "the route", "route", "Timeline: " + "; ".join(f"{e['when']} {e['title']}" for e in P["route"]["events"]), "svg")]
-    build = {"whoami": whoami, "map2": stack_map, "projects": projects, "reviews2": reviews, "papers": papers,
+    build = {"whoami": whoami, "map3": stack_map, "projects": projects, "reviews2": reviews, "papers": papers,
              "route": route}
     for theme, t in THEMES.items():
         A = P["accent"][theme]
